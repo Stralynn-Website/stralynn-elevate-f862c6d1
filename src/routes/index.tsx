@@ -23,6 +23,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
+import { EventsSection } from "../components/site/EventsSection";
 import { HomeBooksSection } from "../components/site/HomeBooksSection";
 import { usePageContent } from "../hooks/use-page-content";
 import alpnaPortrait from "../assets/leadership/alpna-doshi.jpeg";
@@ -354,6 +355,9 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* UPCOMING & RECENT EVENTS */}
+      <EventsSection />
 
       {/* FEATURED BOOKS */}
       <HomeBooksSection />

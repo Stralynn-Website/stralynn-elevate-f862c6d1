@@ -56,7 +56,7 @@ export function BooksSection() {
       {/* Section Header */}
       <div className="flex items-center gap-2.5 pb-3 border-b border-border/70">
         <BookOpen className="h-4 w-4 text-azure shrink-0" />
-        <h3 className="text-xs uppercase tracking-widest font-semibold text-muted-foreground">
+        <h3 className="font-sans text-xs uppercase tracking-wider font-semibold text-muted-foreground">
           Books & Publications
         </h3>
       </div>
@@ -84,13 +84,15 @@ export function BooksSection() {
             {/* Book Metadata */}
             <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
               <div>
-                <h4 className="font-display text-sm font-semibold text-foreground group-hover:text-azure transition-colors line-clamp-2 leading-snug">
+                <h4 className="font-sans text-sm font-semibold tracking-tight text-foreground group-hover:text-azure transition-colors line-clamp-2 leading-snug">
                   {book.title}
                 </h4>
-                <p className="text-xs text-muted-foreground mt-1">by {book.author}</p>
+                <p className="font-sans text-xs text-muted-foreground font-normal mt-0.5">
+                  by {book.author}
+                </p>
               </div>
 
-              <div className="inline-flex items-center gap-1 text-[11px] font-medium text-azure mt-2">
+              <div className="font-sans inline-flex items-center gap-1 text-[11px] font-medium text-azure mt-2">
                 <span className="underline-offset-2 group-hover:underline">View Details</span>
                 <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
@@ -119,31 +121,39 @@ export function BooksSection() {
                   />
                 </div>
 
-                {selectedBook.link && (
+                {selectedBook.link ? (
                   <a
                     href={selectedBook.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full gradient-hero text-cream px-5 py-2.5 text-xs sm:text-sm font-semibold hover:opacity-95 transition-opacity w-full max-w-[180px]"
+                    className="group font-sans inline-flex items-center justify-center gap-2 rounded-full gradient-hero text-cream px-5 py-2.5 text-xs sm:text-sm font-semibold hover:opacity-95 transition-opacity w-full max-w-[180px]"
                   >
                     <span>View Book</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    className="group font-sans inline-flex items-center justify-center gap-2 rounded-full gradient-hero text-cream px-5 py-2.5 text-xs sm:text-sm font-semibold w-full max-w-[180px] cursor-default select-none shadow-sm"
+                  >
+                    <span>View Book</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
                 )}
               </div>
 
               {/* RIGHT COLUMN: Title, Author, Description */}
               <div className="space-y-4">
                 <DialogHeader className="text-left space-y-1 p-0">
-                  <DialogTitle className="font-display text-xl sm:text-2xl font-bold text-foreground leading-tight">
+                  <DialogTitle className="font-sans text-xl sm:text-2xl font-semibold tracking-tight text-foreground leading-snug">
                     {selectedBook.title}
                   </DialogTitle>
-                  <DialogDescription className="text-sm font-medium text-muted-foreground">
+                  <DialogDescription className="font-sans text-xs sm:text-sm font-medium text-muted-foreground">
                     By <span className="text-foreground font-semibold">{selectedBook.author}</span>
                   </DialogDescription>
                 </DialogHeader>
 
-                <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                <div className="font-sans space-y-3 text-sm text-muted-foreground font-normal leading-relaxed">
                   {renderDescription(selectedBook.description)}
                 </div>
               </div>

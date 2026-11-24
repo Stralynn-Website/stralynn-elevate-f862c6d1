@@ -26,24 +26,37 @@ const HOME_BOOKS = [
     description:
       "A guide to navigating the new world being created by artificial intelligence — new economies, new institutions, new work, and new power.",
   },
+  {
+    id: "the-superintelligence-sentinel",
+    title: "The Superintelligence Sentinel: Cyber Defense, a Double-Edged Sword",
+    author: "Alpna J. Doshi",
+    coverImage: ALPNA_BOOKS[2].coverImage,
+    link: ALPNA_BOOKS[2].link,
+    eyebrow: "By Alpna J. Doshi",
+    description:
+      "A boardroom and enterprise governance lighthouse for cyber defense in the age of superintelligence — defending against attacks at machine pace.",
+  },
 ];
 
 export function HomeBooksSection() {
   return (
-    <section className="py-24 md:py-32 bg-secondary/40 border-b border-border">
+    <section className="py-20 md:py-28 bg-secondary/40 border-b border-border">
       <div className="container-x">
         {/* Section Header */}
-        <div className="flex flex-wrap items-end justify-between gap-6 mb-14">
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-12 md:mb-14">
           <Reveal>
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-azure/20 bg-azure/5 px-4 py-1.5 text-xs uppercase tracking-[0.22em] text-azure font-semibold mb-4">
+              <div className="font-sans inline-flex items-center gap-2 rounded-full border border-azure/20 bg-azure/5 px-3.5 py-1 text-xs uppercase tracking-wider text-azure font-semibold mb-3.5">
                 <BookOpen className="h-3.5 w-3.5 text-azure" />
                 Publications & Thought Leadership
               </div>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
-                Books by <span className="font-editorial italic text-azure">Alpna Jain Doshi</span>
+              <h2 className="font-sans text-3xl md:text-4xl lg:text-[42px] font-semibold tracking-tight text-foreground leading-[1.15]">
+                Books by{" "}
+                <span className="font-editorial italic font-normal text-azure">
+                  Alpna Jain Doshi
+                </span>
               </h2>
-              <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+              <p className="font-sans mt-3 text-base md:text-lg text-muted-foreground max-w-2xl font-normal leading-relaxed">
                 Exploring AI transformation, superintelligence, and the human future.
               </p>
             </div>
@@ -51,70 +64,96 @@ export function HomeBooksSection() {
           <Reveal delay={0.1}>
             <Link
               to="/alpna"
-              className="text-sm font-semibold inline-flex items-center gap-2 text-navy hover:text-azure transition-colors"
+              className="font-sans text-sm font-semibold inline-flex items-center gap-1.5 text-navy hover:text-azure transition-colors"
             >
               Speaker profile & keynote talks <ArrowUpRight className="h-4 w-4" />
             </Link>
           </Reveal>
         </div>
 
-        {/* Two-Column Side-by-Side Desktop / Stacked Mobile Grid */}
-        <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        {/* Three-Column Desktop / Responsive Multi-Column Grid */}
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {HOME_BOOKS.map((book) => (
             <StaggerItem key={book.id} className="h-full">
-              <div className="group flex flex-col sm:flex-row md:flex-col lg:flex-row items-center sm:items-start md:items-center lg:items-start gap-6 lg:gap-8 p-6 sm:p-8 md:p-7 lg:p-8 rounded-3xl bg-card border border-border/80 shadow-soft hover-lift transition-all duration-300 h-full">
+              <div className="group flex flex-col sm:flex-row md:flex-col items-center sm:items-start md:items-center gap-6 p-6 sm:p-7 md:p-7 rounded-3xl bg-card border border-border/80 shadow-soft hover-lift transition-all duration-300 h-full">
                 {/* Book Cover Image (~2:3 Portrait Aspect Ratio) */}
                 <div className="w-32 sm:w-36 md:w-36 lg:w-40 shrink-0 aspect-[2/3] rounded-2xl overflow-hidden shadow-elegant border border-border/80 bg-background relative">
-                  <a
-                    href={book.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    className="block h-full w-full"
-                  >
-                    <img
-                      src={book.coverImage}
-                      alt={`${book.title} official book cover`}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </a>
+                  {book.link ? (
+                    <a
+                      href={book.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      className="block h-full w-full"
+                    >
+                      <img
+                        src={book.coverImage}
+                        alt={`${book.title} official book cover`}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    </a>
+                  ) : (
+                    <div className="block h-full w-full" aria-hidden="true">
+                      <img
+                        src={book.coverImage}
+                        alt={`${book.title} official book cover`}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {/* Book Details */}
-                <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch text-center sm:text-left md:text-center lg:text-left">
+                <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch text-center sm:text-left md:text-center">
                   <div>
-                    <div className="text-xs uppercase tracking-widest font-semibold text-azure mb-1.5 line-clamp-1">
+                    <div className="font-sans text-xs uppercase tracking-wider font-medium text-azure mb-2 line-clamp-1">
                       {book.eyebrow}
                     </div>
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold text-foreground leading-tight">
-                      <a
-                        href={book.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-azure transition-colors"
-                      >
-                        {book.title}
-                      </a>
+                    <h3 className="font-sans text-lg sm:text-xl font-semibold tracking-tight text-foreground leading-snug">
+                      {book.link ? (
+                        <a
+                          href={book.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-azure transition-colors"
+                        >
+                          {book.title}
+                        </a>
+                      ) : (
+                        <span>{book.title}</span>
+                      )}
                     </h3>
-                    <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                    <p className="font-sans mt-3 text-sm text-muted-foreground font-normal leading-relaxed">
                       {book.description}
                     </p>
                   </div>
 
                   {/* View Book CTA Button */}
-                  <div className="pt-6 mt-auto flex justify-center sm:justify-start md:justify-center lg:justify-start">
-                    <a
-                      href={book.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/btn inline-flex items-center gap-2 rounded-full gradient-hero text-cream px-6 py-3 text-xs sm:text-sm font-semibold hover:opacity-95 transition-all shadow-sm"
-                      aria-label={`View ${book.title} (opens in a new tab)`}
-                    >
-                      <span>View Book</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                    </a>
+                  <div className="pt-6 mt-auto flex justify-center sm:justify-start md:justify-center">
+                    {book.link ? (
+                      <a
+                        href={book.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/btn font-sans inline-flex items-center gap-2 rounded-full gradient-hero text-cream px-6 py-2.5 text-xs sm:text-sm font-semibold hover:opacity-95 transition-all shadow-sm"
+                        aria-label={`View ${book.title} (opens in a new tab)`}
+                      >
+                        <span>View Book</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                      </a>
+                    ) : (
+                      <span
+                        aria-disabled="true"
+                        className="group/btn font-sans inline-flex items-center gap-2 rounded-full gradient-hero text-cream px-6 py-2.5 text-xs sm:text-sm font-semibold cursor-default select-none shadow-sm"
+                        aria-label={`View ${book.title}`}
+                      >
+                        <span>View Book</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>

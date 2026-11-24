@@ -1,5 +1,6 @@
 import superintelligenceCodeCover from "../assets/books/the-superintelligence-code.jpg";
 import superintelligenceReckoningCover from "../assets/books/the-superintelligence-reckoning.jpg";
+import superintelligenceSentinelCover from "../assets/books/the-superintelligence-sentinel.jpg";
 
 export interface Book {
   id: string;
@@ -55,5 +56,24 @@ Inside you will discover:
 - What every company, board, and government must become.
 - The human edge: what no machine can replicate.
 - The United Nations Superintelligence Human Edge Council: humanity governing superintelligence together.`,
+  },
+  {
+    id: "the-superintelligence-sentinel",
+    title: "The Superintelligence Sentinel: Cyber Defense, a Double-Edged Sword",
+    author: "Alpna J. Doshi",
+    coverImage: superintelligenceSentinelCover,
+    description: `From the author of The Superintelligence Code and The Superintelligence Reckoning: The Human Edge. Build. Reckon. Defend. The trilogy completes.
+
+In The Superintelligence Code, Alpna Jain Doshi wrote about building: bringing superintelligence into the enterprise with ambition and with craft. In The Superintelligence Reckoning: The Human Edge, she wrote about reckoning: the judgment, the values, and the human capacities that no system can supply on our behalf.
+
+In this third book, she writes about defending. The adversary has changed. In February 2025, the guardians of one of the largest stores of digital wealth in the world followed their process, checked the transaction, and approved it with their own hands, and in doing so handed roughly one and a half billion dollars to attackers who had compromised the interface in front of them. The fortress was not breached. It was handed over.
+
+That is the world this book governs: attacks at machine pace, states behind the screen, synthetic insiders wearing trusted voices, AI agents that have become the attack surface itself, and suppliers whose compromise becomes your own.
+
+Against it, Doshi builds the defense a board can actually oversee: the Sentinel Layer, identity as the perimeter, machine-speed defense with human judgment kept at the kill decision, the discipline of the first seventy-two hours, and the questions directors must ask in their own room, before the night their company is tested.
+
+Woven through the factual chapters is the Meridian File, the fictional case of Kestrel Mutual Group, a company whose own trusted systems helped to cause its intrusion, and of the board that must answer for it. The story carries the feeling. The facts carry the weight.
+
+Written for directors, executives, and security leaders, The Superintelligence Sentinel is a boardroom and enterprise governance lighthouse for cyber defense in the age of superintelligence.`,
   },
 ];
