@@ -5,9 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-display:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -74,7 +76,12 @@
   --input: oklch(0.92 0.01 255);
   --ring: oklch(0.55 0.16 240);
 
-  --gradient-hero: linear-gradient(135deg, oklch(0.22 0.08 258) 0%, oklch(0.32 0.11 256) 50%, oklch(0.4 0.13 240) 100%);
+  --gradient-hero: linear-gradient(
+    135deg,
+    oklch(0.22 0.08 258) 0%,
+    oklch(0.32 0.11 256) 50%,
+    oklch(0.4 0.13 240) 100%
+  );
   --gradient-accent: linear-gradient(120deg, oklch(0.55 0.16 240), oklch(0.72 0.14 220));
   --shadow-elegant: 0 24px 60px -28px color-mix(in oklab, var(--navy) 60%, transparent);
   --shadow-soft: 0 8px 30px -12px color-mix(in oklab, var(--navy) 25%, transparent);
@@ -101,20 +108,39 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     letter-spacing: -0.02em;
   }
-  .font-editorial { font-family: var(--font-serif); font-feature-settings: "liga"; }
+  h1,
+  h2 {
+    letter-spacing: -0.025em;
+  }
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-feature-settings: "liga", "kern";
+  }
 }
 
 @utility container-x {
@@ -122,8 +148,12 @@
   margin-inline: auto;
   padding-inline: 1.25rem;
   max-width: 80rem;
-  @media (min-width: 768px) { padding-inline: 2rem; }
-  @media (min-width: 1280px) { padding-inline: 3rem; }
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 3rem;
+  }
 }
 
 @utility gradient-hero {
@@ -136,31 +166,38 @@
   color: transparent;
 }
 @utility eyebrow {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.2;
-  font-weight: 800;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   color: var(--azure);
-  text-shadow: 0 0 18px color-mix(in oklab, var(--azure) 30%, transparent);
 }
 @utility eyebrow-light {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.2;
-  font-weight: 800;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   color: var(--cyan-glow);
-  text-shadow: 0 0 20px color-mix(in oklab, var(--cyan-glow) 45%, transparent);
 }
-@utility shadow-elegant { box-shadow: var(--shadow-elegant); }
-@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
 
 @utility hover-lift {
-  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
-  &:hover { transform: translateY(-4px); box-shadow: var(--shadow-elegant); }
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elegant);
+  }
 }
 
 @utility nav-link {
@@ -168,12 +205,17 @@
   &::after {
     content: "";
     position: absolute;
-    left: 0; bottom: -4px;
-    height: 2px; width: 100%;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 100%;
     background: currentColor;
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform .4s cubic-bezier(.2,.8,.2,1);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  &:hover::after { transform: scaleX(1); transform-origin: left; }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }

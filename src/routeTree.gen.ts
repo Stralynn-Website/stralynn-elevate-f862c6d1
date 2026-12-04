@@ -30,6 +30,7 @@ import { Route as ServicesMaAdvisoryRouteImport } from './routes/services.ma-adv
 import { Route as ServicesNetsuiteConsultingRouteImport } from './routes/services.netsuite-consulting'
 import { Route as ServicesSalesforceTransformationRouteImport } from './routes/services.salesforce-transformation'
 import { Route as CareersApplyJobIdRouteImport } from './routes/careers.apply.$jobId'
+import { Route as InsightsCaseStudiesSlugRouteImport } from './routes/insights.case-studies.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -143,6 +144,11 @@ const CareersApplyJobIdRoute = CareersApplyJobIdRouteImport.update({
   path: '/careers/apply/$jobId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InsightsCaseStudiesSlugRoute = InsightsCaseStudiesSlugRouteImport.update({
+  id: '/insights/case-studies/$slug',
+  path: '/insights/case-studies/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -166,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/careers/': typeof CareersIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/careers/apply/$jobId': typeof CareersApplyJobIdRoute
+  '/insights/case-studies/$slug': typeof InsightsCaseStudiesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/careers': typeof CareersIndexRoute
   '/insights': typeof InsightsIndexRoute
   '/careers/apply/$jobId': typeof CareersApplyJobIdRoute
+  '/insights/case-studies/$slug': typeof InsightsCaseStudiesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -213,6 +221,7 @@ export interface FileRoutesById {
   '/careers/': typeof CareersIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/careers/apply/$jobId': typeof CareersApplyJobIdRoute
+  '/insights/case-studies/$slug': typeof InsightsCaseStudiesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/careers/'
     | '/insights/'
     | '/careers/apply/$jobId'
+    | '/insights/case-studies/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/careers'
     | '/insights'
     | '/careers/apply/$jobId'
+    | '/insights/case-studies/$slug'
   id:
     | '__root__'
     | '/'
@@ -284,6 +295,7 @@ export interface FileRouteTypes {
     | '/careers/'
     | '/insights/'
     | '/careers/apply/$jobId'
+    | '/insights/case-studies/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -308,6 +320,7 @@ export interface RootRouteChildren {
   CareersIndexRoute: typeof CareersIndexRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
   CareersApplyJobIdRoute: typeof CareersApplyJobIdRoute
+  InsightsCaseStudiesSlugRoute: typeof InsightsCaseStudiesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -459,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersApplyJobIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/insights/case-studies/$slug': {
+      id: '/insights/case-studies/$slug'
+      path: '/insights/case-studies/$slug'
+      fullPath: '/insights/case-studies/$slug'
+      preLoaderRoute: typeof InsightsCaseStudiesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -485,6 +505,7 @@ const rootRouteChildren: RootRouteChildren = {
   CareersIndexRoute: CareersIndexRoute,
   InsightsIndexRoute: InsightsIndexRoute,
   CareersApplyJobIdRoute: CareersApplyJobIdRoute,
+  InsightsCaseStudiesSlugRoute: InsightsCaseStudiesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

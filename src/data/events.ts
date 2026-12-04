@@ -33,6 +33,8 @@ export interface EventItem {
   subtitle?: string;
   image: string;
   imageAlt: string;
+  thumbnailFit?: "cover" | "contain";
+  thumbnailBg?: string;
   speaker?: string;
   speakerTitle?: string;
   host?: string;
@@ -75,6 +77,8 @@ export const EVENTS: EventItem[] = [
     image: nacdPoster,
     imageAlt:
       "NACD Nashville Executive Program panel poster featuring Alpna J. Doshi on board composition and the criticality of technology",
+    thumbnailFit: "contain",
+    thumbnailBg: "#1a446a",
     host: "NACD Nashville",
     date: "November 3, 2026",
     platform: "Virtual",

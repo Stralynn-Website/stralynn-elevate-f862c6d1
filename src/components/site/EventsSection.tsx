@@ -32,158 +32,172 @@ export function EventsSection() {
 
         {/* Responsive Grid matching Books banner scale (2 cards side-by-side on desktop) */}
         <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-          {EVENTS.map((event) => (
-            <StaggerItem key={event.id} className="h-full">
-              <div className="group flex flex-col sm:flex-row md:flex-col lg:flex-row items-center sm:items-start md:items-center lg:items-start gap-6 lg:gap-8 p-6 sm:p-7 md:p-7 lg:p-7 rounded-3xl bg-card border border-border/80 shadow-soft hover-lift transition-all duration-300 h-full">
-                {/* Event Flyer (~4:5 Aspect Ratio matching flyer asset) */}
-                <div className="w-32 sm:w-36 md:w-36 lg:w-40 shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-elegant border border-border/80 bg-background relative">
-                  {event.hasModal ? (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedEvent(event)}
-                      aria-haspopup="dialog"
-                      aria-label={`View details for ${event.title}`}
-                      className="block h-full w-full cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <img
-                        src={event.image}
-                        alt={event.imageAlt}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    </button>
-                  ) : event.eventLink ? (
-                    <a
-                      href={event.eventLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      tabIndex={-1}
-                      aria-hidden="true"
-                      className="block h-full w-full"
-                    >
-                      <img
-                        src={event.image}
-                        alt={event.imageAlt}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    </a>
-                  ) : (
-                    <img
-                      src={event.image}
-                      alt={event.imageAlt}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                  )}
-                </div>
+          {EVENTS.map((event) => {
+            const isContain = event.thumbnailFit === "contain";
+            const imgClassName = isContain
+              ? "h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+              : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105";
 
-                {/* Compact Event Information */}
-                <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch text-center sm:text-left md:text-center lg:text-left">
-                  <div>
-                    {/* Status Badge & Platform */}
-                    <div className="flex flex-wrap items-center justify-center sm:justify-start md:justify-center lg:justify-start gap-2 mb-2">
-                      {event.status === "upcoming" ? (
-                        <span className="font-sans inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-azure/10 text-azure border border-azure/30">
-                          <span className="h-1.5 w-1.5 rounded-full bg-azure animate-pulse" />
-                          Upcoming
-                        </span>
-                      ) : (
-                        <span className="font-sans inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-muted text-muted-foreground border border-border">
-                          Recent
-                        </span>
-                      )}
-                      {event.platform && (
-                        <span className="font-sans inline-flex items-center gap-1 text-xs text-muted-foreground font-medium">
-                          <Video className="h-3 w-3 text-azure" />
-                          {event.platform}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Event Title */}
-                    <h3 className="font-sans text-lg sm:text-xl font-semibold tracking-tight text-foreground leading-snug">
-                      {event.hasModal ? (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedEvent(event)}
-                          aria-haspopup="dialog"
-                          className="hover:text-azure transition-colors text-left cursor-pointer focus:outline-none"
-                        >
-                          {event.title}
-                        </button>
-                      ) : event.eventLink ? (
-                        <a
-                          href={event.eventLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:text-azure transition-colors"
-                        >
-                          {event.title}
-                        </a>
-                      ) : (
-                        event.title
-                      )}
-                    </h3>
-
-                    {/* Subtitle / Session Topic */}
-                    {event.subtitle && (
-                      <p className="font-editorial italic text-base sm:text-[17px] text-azure font-normal mt-1 leading-snug">
-                        {event.subtitle}
-                      </p>
-                    )}
-
-                    {/* Date, Time & Host details */}
-                    <div className="font-sans mt-3.5 space-y-1.5 text-xs text-muted-foreground">
-                      <div className="flex items-center justify-center sm:justify-start md:justify-center lg:justify-start gap-1.5 font-medium text-foreground">
-                        <Calendar className="h-3.5 w-3.5 text-azure shrink-0" />
-                        <span>{event.date}</span>
-                        {event.time && (
-                          <>
-                            <span className="text-border">·</span>
-                            <Clock className="h-3.5 w-3.5 text-azure shrink-0" />
-                            <span>{event.time}</span>
-                          </>
-                        )}
-                      </div>
-                      {event.host && (
-                        <p className="line-clamp-1 font-normal">Hosted by {event.host}</p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Compact CTA Button matching Books banner */}
-                  <div className="pt-5 mt-auto flex justify-center sm:justify-start md:justify-center lg:justify-start">
+            return (
+              <StaggerItem key={event.id} className="h-full">
+                <div className="group flex flex-col sm:flex-row md:flex-col lg:flex-row items-center sm:items-start md:items-center lg:items-start gap-6 lg:gap-8 p-6 sm:p-7 md:p-7 lg:p-7 rounded-3xl bg-card border border-border/80 shadow-soft hover-lift transition-all duration-300 h-full">
+                  {/* Event Flyer (~4:5 Aspect Ratio matching flyer asset) */}
+                  <div
+                    className={`w-32 sm:w-36 md:w-36 lg:w-40 shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-elegant border border-border/80 relative ${
+                      event.thumbnailBg ? "" : "bg-background"
+                    } ${isContain ? "p-1.5" : ""}`}
+                    style={event.thumbnailBg ? { backgroundColor: event.thumbnailBg } : undefined}
+                  >
                     {event.hasModal ? (
                       <button
                         type="button"
                         onClick={() => setSelectedEvent(event)}
                         aria-haspopup="dialog"
                         aria-label={`View details for ${event.title}`}
-                        className="group/btn font-sans inline-flex items-center gap-2 rounded-full gradient-hero text-cream px-6 py-2.5 text-xs sm:text-sm font-semibold hover:opacity-95 transition-all shadow-sm cursor-pointer"
+                        className="flex items-center justify-center h-full w-full cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
-                        <span>{event.cta || "View Event"}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                        <img
+                          src={event.image}
+                          alt={event.imageAlt}
+                          className={imgClassName}
+                          loading="lazy"
+                        />
                       </button>
+                    ) : event.eventLink ? (
+                      <a
+                        href={event.eventLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className="flex items-center justify-center h-full w-full"
+                      >
+                        <img
+                          src={event.image}
+                          alt={event.imageAlt}
+                          className={imgClassName}
+                          loading="lazy"
+                        />
+                      </a>
                     ) : (
-                      event.eventLink && (
-                        <a
-                          href={event.eventLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group/btn font-sans inline-flex items-center gap-2 rounded-full gradient-hero text-cream px-6 py-2.5 text-xs sm:text-sm font-semibold hover:opacity-95 transition-all shadow-sm"
-                          aria-label={`${event.cta || "Join Event"} — ${event.title} (opens in a new tab)`}
-                        >
-                          <span>{event.cta || "Join Event"}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                        </a>
-                      )
+                      <img
+                        src={event.image}
+                        alt={event.imageAlt}
+                        className={
+                          isContain ? "h-full w-full object-contain" : "h-full w-full object-cover"
+                        }
+                        loading="lazy"
+                      />
                     )}
                   </div>
+
+                  {/* Compact Event Information */}
+                  <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch text-center sm:text-left md:text-center lg:text-left">
+                    <div>
+                      {/* Status Badge & Platform */}
+                      <div className="flex flex-wrap items-center justify-center sm:justify-start md:justify-center lg:justify-start gap-2 mb-2">
+                        {event.status === "upcoming" ? (
+                          <span className="font-sans inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-azure/10 text-azure border border-azure/30">
+                            <span className="h-1.5 w-1.5 rounded-full bg-azure animate-pulse" />
+                            Upcoming
+                          </span>
+                        ) : (
+                          <span className="font-sans inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-muted text-muted-foreground border border-border">
+                            Recent
+                          </span>
+                        )}
+                        {event.platform && (
+                          <span className="font-sans inline-flex items-center gap-1 text-xs text-muted-foreground font-medium">
+                            <Video className="h-3 w-3 text-azure" />
+                            {event.platform}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Event Title */}
+                      <h3 className="font-sans text-lg sm:text-xl font-semibold tracking-tight text-foreground leading-snug">
+                        {event.hasModal ? (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedEvent(event)}
+                            aria-haspopup="dialog"
+                            className="hover:text-azure transition-colors text-left cursor-pointer focus:outline-none"
+                          >
+                            {event.title}
+                          </button>
+                        ) : event.eventLink ? (
+                          <a
+                            href={event.eventLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-azure transition-colors"
+                          >
+                            {event.title}
+                          </a>
+                        ) : (
+                          event.title
+                        )}
+                      </h3>
+
+                      {/* Subtitle / Session Topic */}
+                      {event.subtitle && (
+                        <p className="font-editorial italic text-base sm:text-[17px] text-azure font-normal mt-1 leading-snug">
+                          {event.subtitle}
+                        </p>
+                      )}
+
+                      {/* Date, Time & Host details */}
+                      <div className="font-sans mt-3.5 space-y-1.5 text-xs text-muted-foreground">
+                        <div className="flex items-center justify-center sm:justify-start md:justify-center lg:justify-start gap-1.5 font-medium text-foreground">
+                          <Calendar className="h-3.5 w-3.5 text-azure shrink-0" />
+                          <span>{event.date}</span>
+                          {event.time && (
+                            <>
+                              <span className="text-border">·</span>
+                              <Clock className="h-3.5 w-3.5 text-azure shrink-0" />
+                              <span>{event.time}</span>
+                            </>
+                          )}
+                        </div>
+                        {event.host && (
+                          <p className="line-clamp-1 font-normal">Hosted by {event.host}</p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Compact CTA Button matching Books banner */}
+                    <div className="pt-5 mt-auto flex justify-center sm:justify-start md:justify-center lg:justify-start">
+                      {event.hasModal ? (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedEvent(event)}
+                          aria-haspopup="dialog"
+                          aria-label={`View details for ${event.title}`}
+                          className="group/btn font-sans inline-flex items-center gap-2 rounded-full gradient-hero text-cream px-6 py-2.5 text-xs sm:text-sm font-semibold hover:opacity-95 transition-all shadow-sm cursor-pointer"
+                        >
+                          <span>{event.cta || "View Event"}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                        </button>
+                      ) : (
+                        event.eventLink && (
+                          <a
+                            href={event.eventLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/btn font-sans inline-flex items-center gap-2 rounded-full gradient-hero text-cream px-6 py-2.5 text-xs sm:text-sm font-semibold hover:opacity-95 transition-all shadow-sm"
+                            aria-label={`${event.cta || "Join Event"} — ${event.title} (opens in a new tab)`}
+                          >
+                            <span>{event.cta || "Join Event"}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                          </a>
+                        )
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </StaggerItem>
-          ))}
+              </StaggerItem>
+            );
+          })}
         </Stagger>
       </div>
 

@@ -62,6 +62,7 @@ Inside you will discover:
     title: "The Superintelligence Sentinel: Cyber Defense, a Double-Edged Sword",
     author: "Alpna J. Doshi",
     coverImage: superintelligenceSentinelCover,
+    link: "https://www.amazon.com/dp/B0HRP4BQK3?lv=shuf&channelId=520&plpRedirect=mhFallback",
     description: `From the author of The Superintelligence Code and The Superintelligence Reckoning: The Human Edge. Build. Reckon. Defend. The trilogy completes.
 
 In The Superintelligence Code, Alpna Jain Doshi wrote about building: bringing superintelligence into the enterprise with ambition and with craft. In The Superintelligence Reckoning: The Human Edge, she wrote about reckoning: the judgment, the values, and the human capacities that no system can supply on our behalf.

@@ -166,15 +166,17 @@ function Home() {
 
         <motion.div style={{ y, opacity }} className="relative container-x pt-40 md:pt-48 pb-32">
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 backdrop-blur px-4 py-1.5 text-xs uppercase tracking-[0.22em] text-cream/85">
+            <div className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 backdrop-blur px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-cream/85">
               <Sparkles className="h-3.5 w-3.5 text-cyan-glow" />
               Specialized IT consulting for the AI era
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <h1 className="mt-8 font-display text-5xl md:text-7xl lg:text-[88px] font-semibold leading-[0.98] tracking-tight max-w-5xl">
+            <h1 className="mt-8 font-display text-5xl md:text-6xl lg:text-[78px] font-semibold leading-[1.03] tracking-[-0.03em] max-w-5xl">
               Enterprise{" "}
-              <span className="font-editorial italic gradient-accent-text">AI Transformation</span>
+              <span className="font-editorial italic font-normal gradient-accent-text">
+                AI Transformation
+              </span>
             </h1>
           </Reveal>
           <Reveal delay={0.2}>
@@ -216,7 +218,7 @@ function Home() {
           <div className="eyebrow text-center mb-6">
             Trusted across Private Equity, Healthcare, Financial Services & the Public Sector
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-foreground/40 font-display text-xl md:text-2xl font-semibold">
+          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-foreground/45 font-display text-lg md:text-xl font-medium tracking-tight">
             {[
               "Salesforce",
               "Certinia",
@@ -269,7 +271,7 @@ function Home() {
         <div className="relative container-x grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16">
           <Reveal>
             <div className="lg:sticky lg:top-32">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 backdrop-blur px-4 py-1.5 text-xs uppercase tracking-[0.22em] text-cream/85 mb-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 backdrop-blur px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-cream/85 mb-5">
                 <ShieldCheck className="h-3.5 w-3.5 text-cyan-glow" /> Leadership
               </div>
               <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
@@ -318,7 +320,7 @@ function Home() {
                   title="Open 'The Superintelligence Code' (external link)"
                 >
                   <BookOpen className="h-3.5 w-3.5 text-cyan-glow group-hover:text-white transition-colors shrink-0" />
-                  <span className="font-editorial italic font-semibold text-cream group-hover:text-white transition-colors">
+                  <span className="font-editorial italic font-normal text-cream group-hover:text-white transition-colors">
                     The Superintelligence Code
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-cyan-glow group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
@@ -382,7 +384,7 @@ function Home() {
           <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border rounded-2xl overflow-hidden shadow-soft">
             {stats.map((s) => (
               <StaggerItem key={s.label} className="bg-background p-8 md:p-10">
-                <div className="font-display text-4xl md:text-5xl font-semibold tracking-tight text-navy-deep">
+                <div className="font-display text-4xl md:text-5xl font-semibold tracking-tight tabular-nums text-navy-deep">
                   {s.kpi}
                 </div>
                 <div className="mt-3 text-sm text-muted-foreground leading-relaxed">{s.label}</div>
@@ -612,7 +614,7 @@ function InsightsSection() {
         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-16 items-end mb-14">
           <Reveal>
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 backdrop-blur px-4 py-1.5 text-xs uppercase tracking-[0.22em] text-cream/85 mb-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 backdrop-blur px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-cream/85 mb-5">
                 <FileText className="h-3.5 w-3.5 text-cyan-glow" />
                 Insights
               </div>

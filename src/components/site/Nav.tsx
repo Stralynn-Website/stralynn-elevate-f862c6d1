@@ -7,24 +7,53 @@ import stralynnLogo from "../../assets/stralynn-logo.avif";
 type NavItem = {
   label: string;
   to?: string;
-  children?: { label: string; to: string; desc?: string; children?: { label: string; to: string; desc?: string }[] }[];
+  children?: {
+    label: string;
+    to: string;
+    desc?: string;
+    children?: { label: string; to: string; desc?: string }[];
+  }[];
 };
 
 const NAV: NavItem[] = [
   {
     label: "Services",
     children: [
-      { label: "AI Digital Transformation", to: "/services/ai-digital-transformation", desc: "Enterprise AI, automation & data platforms" },
-      { label: "M&A Advisory", to: "/services/ma-advisory", desc: "Diligence, integration & value capture" },
-      { label: "BPO Transformation", to: "/services/bpo-transformation", desc: "Reinvent operations with intelligent ops" },
+      {
+        label: "AI Digital Transformation",
+        to: "/services/ai-digital-transformation",
+        desc: "Enterprise AI, automation & data platforms",
+      },
+      {
+        label: "M&A Advisory",
+        to: "/services/ma-advisory",
+        desc: "Diligence, integration & value capture",
+      },
+      {
+        label: "BPO Transformation",
+        to: "/services/bpo-transformation",
+        desc: "Reinvent operations with intelligent ops",
+      },
       {
         label: "Enterprise Implementations",
         to: "/services/enterprise-implementations",
         desc: "Salesforce, ERP & Certinia transformations",
         children: [
-          { label: "Salesforce Transformation", to: "/services/salesforce-transformation", desc: "Sales, service & Agentforce AI" },
-          { label: "NetSuite Consulting", to: "/services/netsuite-consulting", desc: "ERP implementation & migration" },
-          { label: "Certinia Consulting", to: "/services/certinia-consulting", desc: "PSA & financial management" },
+          {
+            label: "Salesforce Transformation",
+            to: "/services/salesforce-transformation",
+            desc: "Sales, service & Agentforce AI",
+          },
+          {
+            label: "NetSuite Consulting",
+            to: "/services/netsuite-consulting",
+            desc: "ERP implementation & migration",
+          },
+          {
+            label: "Certinia Consulting",
+            to: "/services/certinia-consulting",
+            desc: "PSA & financial management",
+          },
         ],
       },
     ],
@@ -32,11 +61,27 @@ const NAV: NavItem[] = [
   {
     label: "Industries",
     children: [
-      { label: "Healthcare", to: "/industries/healthcare", desc: "Care delivery, payers & life sciences" },
-      { label: "Private Equity", to: "/industries/private-equity", desc: "Portfolio value creation" },
-      { label: "Financial Services", to: "/industries/financial-services", desc: "Banking, insurance & capital markets" },
+      {
+        label: "Healthcare",
+        to: "/industries/healthcare",
+        desc: "Care delivery, payers & life sciences",
+      },
+      {
+        label: "Private Equity",
+        to: "/industries/private-equity",
+        desc: "Portfolio value creation",
+      },
+      {
+        label: "Financial Services",
+        to: "/industries/financial-services",
+        desc: "Banking, insurance & capital markets",
+      },
       { label: "Technology", to: "/industries/technology", desc: "Scale-ups to platform giants" },
-      { label: "Public Sector", to: "/industries/public-sector", desc: "Government, defense & civic platforms" },
+      {
+        label: "Public Sector",
+        to: "/industries/public-sector",
+        desc: "Government, defense & civic platforms",
+      },
     ],
   },
   { label: "Insights", to: "/insights" },
@@ -63,26 +108,29 @@ export function Nav() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "backdrop-blur-xl bg-background/75 border-b border-border/60"
-          : "bg-transparent"
+        scrolled ? "backdrop-blur-xl bg-background/75 border-b border-border/60" : "bg-transparent"
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
-          <div className={`h-12 w-12 rounded-full grid place-items-center transition-colors ${scrolled ? "bg-cream ring-1 ring-border" : "bg-cream ring-2 ring-cream/40 shadow-soft"}`}>
+          <div
+            className={`h-12 w-12 rounded-full grid place-items-center transition-colors ${scrolled ? "bg-cream ring-1 ring-border" : "bg-cream ring-2 ring-cream/40 shadow-soft"}`}
+          >
             <img src={stralynnLogo} alt="Stralynn" className="h-10 w-10 object-contain" />
           </div>
           <div className="flex flex-col leading-none">
-            <span className={`font-display font-extrabold tracking-[0.2em] text-xl md:text-[1.4rem] transition-colors ${scrolled ? "text-navy-deep" : "text-cream drop-shadow-[0_2px_10px_oklch(0.18_0.02_260/0.7)]"}`}>
+            <span
+              className={`font-display font-bold tracking-[0.16em] text-xl md:text-[1.4rem] transition-colors ${scrolled ? "text-navy-deep" : "text-cream drop-shadow-[0_2px_10px_oklch(0.18_0.02_260/0.7)]"}`}
+            >
               STRALYNN
             </span>
-            <span className={`mt-1.5 text-[9px] md:text-[10px] font-bold tracking-[0.2em] transition-colors ${scrolled ? "text-azure" : "text-cyan-glow drop-shadow-[0_1px_8px_oklch(0.18_0.02_260/0.8)]"}`}>
+            <span
+              className={`mt-1.5 text-[9px] md:text-[10px] font-semibold tracking-[0.18em] transition-colors ${scrolled ? "text-azure" : "text-cyan-glow drop-shadow-[0_1px_8px_oklch(0.18_0.02_260/0.8)]"}`}
+            >
               REIMAGINE.DIGITALIZE.TRANSCEND
             </span>
           </div>
         </Link>
-
 
         <nav className="hidden lg:flex items-center gap-1">
           {NAV.map((item) => (
@@ -95,7 +143,9 @@ export function Nav() {
               {item.children ? (
                 <button
                   className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors ${
-                    scrolled ? "text-foreground/80 hover:text-foreground" : "text-cream/85 hover:text-cream"
+                    scrolled
+                      ? "text-foreground/80 hover:text-foreground"
+                      : "text-cream/85 hover:text-cream"
                   }`}
                 >
                   {item.label}
@@ -105,7 +155,9 @@ export function Nav() {
                 <Link
                   to={item.to!}
                   className={`px-4 py-2 text-sm font-medium transition-colors ${
-                    scrolled ? "text-foreground/80 hover:text-foreground" : "text-cream/85 hover:text-cream"
+                    scrolled
+                      ? "text-foreground/80 hover:text-foreground"
+                      : "text-cream/85 hover:text-cream"
                   }`}
                 >
                   {item.label}
@@ -131,12 +183,17 @@ export function Nav() {
                         >
                           <Link
                             to={c.to}
-                            onClick={() => { setOpenMenu(null); setOpenSubMenu(null); }}
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setOpenSubMenu(null);
+                            }}
                             className="flex items-start gap-3 rounded-xl p-3 hover:bg-muted transition-colors group"
                           >
                             <div className="flex-1 min-w-0">
                               <div className="text-sm font-semibold text-foreground">{c.label}</div>
-                              {c.desc && <div className="text-xs text-muted-foreground mt-0.5">{c.desc}</div>}
+                              {c.desc && (
+                                <div className="text-xs text-muted-foreground mt-0.5">{c.desc}</div>
+                              )}
                             </div>
                             <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                           </Link>
@@ -155,12 +212,21 @@ export function Nav() {
                                     <Link
                                       key={sub.label}
                                       to={sub.to}
-                                      onClick={() => { setOpenMenu(null); setOpenSubMenu(null); }}
+                                      onClick={() => {
+                                        setOpenMenu(null);
+                                        setOpenSubMenu(null);
+                                      }}
                                       className="flex items-start gap-3 rounded-xl p-3 hover:bg-muted transition-colors group"
                                     >
                                       <div className="flex-1 min-w-0">
-                                        <div className="text-sm font-semibold text-foreground">{sub.label}</div>
-                                        {sub.desc && <div className="text-xs text-muted-foreground mt-0.5">{sub.desc}</div>}
+                                        <div className="text-sm font-semibold text-foreground">
+                                          {sub.label}
+                                        </div>
+                                        {sub.desc && (
+                                          <div className="text-xs text-muted-foreground mt-0.5">
+                                            {sub.desc}
+                                          </div>
+                                        )}
                                       </div>
                                       <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                                     </Link>
@@ -220,17 +286,23 @@ export function Nav() {
               {NAV.map((item) =>
                 item.children ? (
                   <div key={item.label} className="py-2">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{item.label}</div>
+                    <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
+                      {item.label}
+                    </div>
                     {item.children.map((c) =>
                       c.children ? (
                         <div key={c.label} className="mb-1">
                           <button
                             type="button"
-                            onClick={() => setMobileSubOpen((v) => (v === c.label ? null : c.label))}
+                            onClick={() =>
+                              setMobileSubOpen((v) => (v === c.label ? null : c.label))
+                            }
                             className="w-full flex items-center justify-between py-2 text-foreground font-medium"
                           >
                             {c.label}
-                            <ChevronDown className={`h-4 w-4 opacity-60 transition-transform ${mobileSubOpen === c.label ? "rotate-180" : ""}`} />
+                            <ChevronDown
+                              className={`h-4 w-4 opacity-60 transition-transform ${mobileSubOpen === c.label ? "rotate-180" : ""}`}
+                            />
                           </button>
                           <AnimatePresence>
                             {mobileSubOpen === c.label && (
@@ -270,7 +342,7 @@ export function Nav() {
                         >
                           {c.label}
                         </Link>
-                      )
+                      ),
                     )}
                   </div>
                 ) : (
@@ -282,7 +354,7 @@ export function Nav() {
                   >
                     {item.label}
                   </Link>
-                )
+                ),
               )}
               <Link
                 to="/contact"
