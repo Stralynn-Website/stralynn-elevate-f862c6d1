@@ -246,16 +246,77 @@ export function Nav() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-2">
-          <Link
-            to="/about"
-            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
-              scrolled
-                ? "bg-foreground/5 text-foreground hover:bg-foreground/10 border border-border"
-                : "bg-cream/10 text-cream hover:bg-cream/20 border border-cream/20 backdrop-blur"
-            }`}
+          <div
+            className="relative"
+            onMouseEnter={() => setOpenMenu("About")}
+            onMouseLeave={() => setOpenMenu(null)}
           >
-            About
-          </Link>
+            <button
+              type="button"
+              onClick={(e) => {
+                if (e.detail === 0) {
+                  setOpenMenu((v) => (v === "About" ? null : "About"));
+                } else {
+                  setOpenMenu("About");
+                }
+              }}
+              aria-expanded={openMenu === "About"}
+              aria-haspopup="true"
+              className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                scrolled
+                  ? "bg-foreground/5 text-foreground hover:bg-foreground/10 border border-border"
+                  : "bg-cream/10 text-cream hover:bg-cream/20 border border-cream/20 backdrop-blur"
+              }`}
+            >
+              <span>About</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 opacity-75 transition-transform ${openMenu === "About" ? "rotate-180" : ""}`}
+              />
+            </button>
+
+            <AnimatePresence>
+              {openMenu === "About" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute right-0 top-full pt-3 w-[320px]"
+                >
+                  <div className="rounded-2xl border border-border bg-popover/95 backdrop-blur-xl shadow-elegant p-3">
+                    <Link
+                      to="/about"
+                      onClick={() => setOpenMenu(null)}
+                      className="flex items-start gap-3 rounded-xl p-3 hover:bg-muted transition-colors group"
+                    >
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm font-semibold text-foreground">About Stralynn</div>
+                        <div className="text-xs text-muted-foreground mt-0.5">
+                          Mission, leadership &amp; enterprise delivery
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </Link>
+                    <Link
+                      to="/csr"
+                      onClick={() => setOpenMenu(null)}
+                      className="flex items-start gap-3 rounded-xl p-3 hover:bg-muted transition-colors group"
+                    >
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm font-semibold text-foreground">
+                          Corporate Social Responsibility
+                        </div>
+                        <div className="text-xs text-muted-foreground mt-0.5">
+                          Compassion, animal welfare &amp; awareness
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </Link>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
           <Link
             to="/contact"
             className="group inline-flex items-center gap-2 rounded-full bg-cream text-navy-deep px-5 py-2.5 text-sm font-semibold hover:bg-cream/90 transition-all"
@@ -356,6 +417,25 @@ export function Nav() {
                   </Link>
                 ),
               )}
+              <div className="py-2">
+                <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
+                  Company
+                </div>
+                <Link
+                  to="/about"
+                  onClick={() => setOpen(false)}
+                  className="block py-2 text-foreground font-medium"
+                >
+                  About Stralynn
+                </Link>
+                <Link
+                  to="/csr"
+                  onClick={() => setOpen(false)}
+                  className="block py-2 text-foreground font-medium"
+                >
+                  Corporate Social Responsibility
+                </Link>
+              </div>
               <Link
                 to="/contact"
                 onClick={() => setOpen(false)}

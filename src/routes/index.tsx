@@ -25,6 +25,7 @@ import {
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
 import { EventsSection } from "../components/site/EventsSection";
 import { HomeBooksSection } from "../components/site/HomeBooksSection";
+import { HomeCsrSection } from "../components/site/HomeCsrSection";
 import { usePageContent } from "../hooks/use-page-content";
 import alpnaPortrait from "../assets/leadership/alpna-doshi.jpeg";
 
@@ -488,6 +489,9 @@ function Home() {
 
       {/* INSIGHTS */}
       <InsightsSection />
+
+      {/* CORPORATE SOCIAL RESPONSIBILITY */}
+      <HomeCsrSection />
 
       {/* CTA — Pathways */}
       <section className="py-24 md:py-32 bg-background">

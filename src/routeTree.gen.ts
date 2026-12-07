@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AlpnaRouteImport } from './routes/alpna'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CsrRouteImport } from './routes/csr'
 import { Route as PrivacyNoticeRouteImport } from './routes/privacy-notice'
+import { Route as BooksSlugRouteImport } from './routes/books.$slug'
 import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as IndustriesFinancialServicesRouteImport } from './routes/industries.financial-services'
 import { Route as IndustriesHealthcareRouteImport } from './routes/industries.healthcare'
@@ -52,9 +54,19 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CsrRoute = CsrRouteImport.update({
+  id: '/csr',
+  path: '/csr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyNoticeRoute = PrivacyNoticeRouteImport.update({
   id: '/privacy-notice',
   path: '/privacy-notice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksSlugRoute = BooksSlugRouteImport.update({
+  id: '/books/$slug',
+  path: '/books/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersIndexRoute = CareersIndexRouteImport.update({
@@ -155,7 +167,9 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/alpna': typeof AlpnaRoute
   '/contact': typeof ContactRoute
+  '/csr': typeof CsrRoute
   '/privacy-notice': typeof PrivacyNoticeRoute
+  '/books/$slug': typeof BooksSlugRoute
   '/industries/financial-services': typeof IndustriesFinancialServicesRoute
   '/industries/healthcare': typeof IndustriesHealthcareRoute
   '/industries/private-equity': typeof IndustriesPrivateEquityRoute
@@ -179,7 +193,9 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/alpna': typeof AlpnaRoute
   '/contact': typeof ContactRoute
+  '/csr': typeof CsrRoute
   '/privacy-notice': typeof PrivacyNoticeRoute
+  '/books/$slug': typeof BooksSlugRoute
   '/industries/financial-services': typeof IndustriesFinancialServicesRoute
   '/industries/healthcare': typeof IndustriesHealthcareRoute
   '/industries/private-equity': typeof IndustriesPrivateEquityRoute
@@ -204,7 +220,9 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/alpna': typeof AlpnaRoute
   '/contact': typeof ContactRoute
+  '/csr': typeof CsrRoute
   '/privacy-notice': typeof PrivacyNoticeRoute
+  '/books/$slug': typeof BooksSlugRoute
   '/industries/financial-services': typeof IndustriesFinancialServicesRoute
   '/industries/healthcare': typeof IndustriesHealthcareRoute
   '/industries/private-equity': typeof IndustriesPrivateEquityRoute
@@ -230,7 +248,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/alpna'
     | '/contact'
+    | '/csr'
     | '/privacy-notice'
+    | '/books/$slug'
     | '/industries/financial-services'
     | '/industries/healthcare'
     | '/industries/private-equity'
@@ -254,7 +274,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/alpna'
     | '/contact'
+    | '/csr'
     | '/privacy-notice'
+    | '/books/$slug'
     | '/industries/financial-services'
     | '/industries/healthcare'
     | '/industries/private-equity'
@@ -278,7 +300,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/alpna'
     | '/contact'
+    | '/csr'
     | '/privacy-notice'
+    | '/books/$slug'
     | '/industries/financial-services'
     | '/industries/healthcare'
     | '/industries/private-equity'
@@ -303,7 +327,9 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AlpnaRoute: typeof AlpnaRoute
   ContactRoute: typeof ContactRoute
+  CsrRoute: typeof CsrRoute
   PrivacyNoticeRoute: typeof PrivacyNoticeRoute
+  BooksSlugRoute: typeof BooksSlugRoute
   IndustriesFinancialServicesRoute: typeof IndustriesFinancialServicesRoute
   IndustriesHealthcareRoute: typeof IndustriesHealthcareRoute
   IndustriesPrivateEquityRoute: typeof IndustriesPrivateEquityRoute
@@ -353,11 +379,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/csr': {
+      id: '/csr'
+      path: '/csr'
+      fullPath: '/csr'
+      preLoaderRoute: typeof CsrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy-notice': {
       id: '/privacy-notice'
       path: '/privacy-notice'
       fullPath: '/privacy-notice'
       preLoaderRoute: typeof PrivacyNoticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books/$slug': {
+      id: '/books/$slug'
+      path: '/books/$slug'
+      fullPath: '/books/$slug'
+      preLoaderRoute: typeof BooksSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers/': {
@@ -487,7 +527,9 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AlpnaRoute: AlpnaRoute,
   ContactRoute: ContactRoute,
+  CsrRoute: CsrRoute,
   PrivacyNoticeRoute: PrivacyNoticeRoute,
+  BooksSlugRoute: BooksSlugRoute,
   IndustriesFinancialServicesRoute: IndustriesFinancialServicesRoute,
   IndustriesHealthcareRoute: IndustriesHealthcareRoute,
   IndustriesPrivateEquityRoute: IndustriesPrivateEquityRoute,

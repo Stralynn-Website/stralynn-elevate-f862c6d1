@@ -1,7 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Check, Mic, Link as LinkIcon, Globe, Phone, Mail, CalendarClock } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Mic,
+  Link as LinkIcon,
+  Globe,
+  Phone,
+  Mail,
+  CalendarClock,
+} from "lucide-react";
 import { Reveal } from "../components/site/Reveal";
 import { COUNTRY_CODES, type CountryCode } from "../lib/country-codes";
 import { CountryCodeSelect } from "../components/site/CountryCodeSelect";
@@ -27,7 +36,7 @@ const SIGNATURE_TALKS = [
     event: "Google Cloud Next 2019",
     place: "California, US",
     date: "Apr 9, 2019",
-    desc: "Featured on the main keynote stage as Google Cloud's healthcare-industry voice, sharing the program with Google CEO Sundar Pichai and Google Cloud CEO Thomas Kurian. Alpna presented how Philips harnesses cloud, AI, and machine learning to pursue its mission of improving three billion lives a year by 2030 — advancing the \"quadruple aim\" of better patient care, outcomes, and provider experiences at sustainable cost.",
+    desc: 'Featured on the main keynote stage as Google Cloud\'s healthcare-industry voice, sharing the program with Google CEO Sundar Pichai and Google Cloud CEO Thomas Kurian. Alpna presented how Philips harnesses cloud, AI, and machine learning to pursue its mission of improving three billion lives a year by 2030 — advancing the "quadruple aim" of better patient care, outcomes, and provider experiences at sustainable cost.',
   },
   {
     event: "CIODAY 2018",
@@ -43,21 +52,52 @@ const SIGNATURE_TALKS = [
   },
 ];
 
-const SPEAKING_FORMATS = ["Keynotes", "Fireside chats", "Executive panels", "Podcasts", "Board & CXO workshops", "Webinars"];
+const SPEAKING_FORMATS = [
+  "Keynotes",
+  "Fireside chats",
+  "Executive panels",
+  "Podcasts",
+  "Board & CXO workshops",
+  "Webinars",
+];
 
-const TOPICS = ["Agentic AI", "Data Strategy", "Human-Centric Transformation", "Board Governance", "Women in Leadership"];
+const TOPICS = [
+  "Agentic AI",
+  "Data Strategy",
+  "Human-Centric Transformation",
+  "Board Governance",
+  "Women in Leadership",
+];
 
 const EVENT_FORMATS = ["In-person", "Virtual", "Hybrid"];
 const AUDIENCE_SIZES = ["Under 50", "50–150", "150–500", "500–1,000", "1,000+"];
-const BUDGET_RANGES = ["Under $10,000", "$10,000–$25,000", "$25,000–$50,000", "$50,000+", "Prefer to discuss"];
+const BUDGET_RANGES = [
+  "Under $10,000",
+  "$10,000–$25,000",
+  "$25,000–$50,000",
+  "$50,000+",
+  "Prefer to discuss",
+];
 
 function LabeledInput({
-  label, name, type = "text", required, as, placeholder, options,
+  label,
+  name,
+  type = "text",
+  required,
+  as,
+  placeholder,
+  options,
 }: {
-  label: string; name: string; type?: string; required?: boolean;
-  as?: "textarea" | "select"; placeholder?: string; options?: string[];
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+  as?: "textarea" | "select";
+  placeholder?: string;
+  options?: string[];
 }) {
-  const inputCls = "w-full bg-transparent border border-border focus:border-azure outline-none rounded-md px-4 py-3 text-foreground transition-colors";
+  const inputCls =
+    "w-full bg-transparent border border-border focus:border-azure outline-none rounded-md px-4 py-3 text-foreground transition-colors";
   return (
     <div className="space-y-2">
       <label htmlFor={name} className="block text-sm text-foreground">
@@ -65,14 +105,34 @@ function LabeledInput({
         {label}
       </label>
       {as === "textarea" ? (
-        <textarea id={name} name={name} required={required} placeholder={placeholder} rows={5} className={inputCls + " resize-none"} />
+        <textarea
+          id={name}
+          name={name}
+          required={required}
+          placeholder={placeholder}
+          rows={5}
+          className={inputCls + " resize-none"}
+        />
       ) : as === "select" ? (
         <select id={name} name={name} required={required} defaultValue="" className={inputCls}>
-          <option value="" disabled>{placeholder || `Select ${label.toLowerCase()}`}</option>
-          {options?.map((o) => <option key={o} value={o}>{o}</option>)}
+          <option value="" disabled>
+            {placeholder || `Select ${label.toLowerCase()}`}
+          </option>
+          {options?.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
         </select>
       ) : (
-        <input id={name} name={name} type={type} required={required} placeholder={placeholder} className={inputCls} />
+        <input
+          id={name}
+          name={name}
+          type={type}
+          required={required}
+          placeholder={placeholder}
+          className={inputCls}
+        />
       )}
     </div>
   );
@@ -174,35 +234,40 @@ function AlpnaSpeakerPage() {
                 <div className="flex items-start gap-3">
                   <Globe className="h-4 w-4 mt-0.5 text-azure shrink-0" />
                   <div className="text-sm">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground">Web</div>
+                    <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                      Web
+                    </div>
                     <div className="font-medium">stralynn.com</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <LinkIcon className="h-4 w-4 mt-0.5 text-azure shrink-0" />
                   <div className="text-sm min-w-0">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground">LinkedIn</div>
+                    <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                      LinkedIn
+                    </div>
                     <div className="font-medium break-words">linkedin.com/in/alpnajaindoshi</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Phone className="h-4 w-4 mt-0.5 text-azure shrink-0" />
                   <div className="text-sm">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground">Booking Phone</div>
+                    <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                      Booking Phone
+                    </div>
                     <div className="font-medium">+1 917 636 0687</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Mail className="h-4 w-4 mt-0.5 text-azure shrink-0" />
                   <div className="text-sm min-w-0">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground">Booking Email</div>
+                    <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                      Booking Email
+                    </div>
                     <div className="font-medium break-words">connect@stralynn.com</div>
                   </div>
                 </div>
               </div>
-
-              {/* Books & Publications Section */}
-              <BooksSection />
             </div>
           </Reveal>
 
@@ -212,16 +277,18 @@ function AlpnaSpeakerPage() {
               <div>
                 <div className="eyebrow mb-3">Speaker Bio</div>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Alpna J. Doshi is Board Chairwoman and Founder CEO of Stralynn Consulting Services, Inc, an AI-powered
-                  digital transformation hi-tech organization for enterprise and US government sector with Headquarters
-                  in Nashville, TN, and coverage for the entire US. A former Fortune 500 CIO at Royal Philips and
-                  Reliance Group, Alpna has led some of the industry's most complex transformations and is considered
-                  to have left a legacy. A Thoma Bravo Operating Partner alumna, a former board member at Mimecast and
-                  Private entities, and an NACD-Certified director, Alpna speaks on agentic AI, data strategy, and
-                  human-centric transformation, board governance, and women leadership. She is a seasoned speaker at
-                  US and global events, highly respected for her thought leadership on diverse topics for Board and
-                  C-suite executives. She is a member of the premium North America Corporate Directors (NACD), and
-                  will be on a Panel on AI and Cybersecurity in November 2026.
+                  Alpna J. Doshi is Board Chairwoman and Founder CEO of Stralynn Consulting
+                  Services, Inc, an AI-powered digital transformation hi-tech organization for
+                  enterprise and US government sector with Headquarters in Nashville, TN, and
+                  coverage for the entire US. A former Fortune 500 CIO at Royal Philips and Reliance
+                  Group, Alpna has led some of the industry's most complex transformations and is
+                  considered to have left a legacy. A Thoma Bravo Operating Partner alumna, a former
+                  board member at Mimecast and Private entities, and an NACD-Certified director,
+                  Alpna speaks on agentic AI, data strategy, and human-centric transformation, board
+                  governance, and women leadership. She is a seasoned speaker at US and global
+                  events, highly respected for her thought leadership on diverse topics for Board
+                  and C-suite executives. She is a member of the premium North America Corporate
+                  Directors (NACD), and will be on a Panel on AI and Cybersecurity in November 2026.
                 </p>
               </div>
             </Reveal>
@@ -231,7 +298,10 @@ function AlpnaSpeakerPage() {
                 <div className="eyebrow mb-3">Speaking Topics</div>
                 <div className="flex flex-wrap gap-2">
                   {TOPICS.map((t) => (
-                    <span key={t} className="text-sm rounded-full border border-border px-4 py-1.5 bg-secondary/50">
+                    <span
+                      key={t}
+                      className="text-sm rounded-full border border-border px-4 py-1.5 bg-secondary/50"
+                    >
                       {t}
                     </span>
                   ))}
@@ -254,7 +324,9 @@ function AlpnaSpeakerPage() {
                           <div className="text-xs uppercase tracking-widest text-muted-foreground mt-0.5">
                             {t.place} · {t.date}
                           </div>
-                          <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{t.desc}</p>
+                          <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                            {t.desc}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -282,7 +354,9 @@ function AlpnaSpeakerPage() {
                 {!expanded ? (
                   <div className="text-center py-4">
                     <CalendarClock className="h-8 w-8 text-azure mx-auto mb-4" />
-                    <h3 className="font-display text-2xl font-semibold mb-2">Book Alpna for your event</h3>
+                    <h3 className="font-display text-2xl font-semibold mb-2">
+                      Book Alpna for your event
+                    </h3>
                     <p className="text-muted-foreground mb-8 max-w-md mx-auto">
                       Tell us about your event and we'll get back to you to schedule a conversation.
                     </p>
@@ -307,9 +381,12 @@ function AlpnaSpeakerPage() {
                         <div className="mx-auto h-14 w-14 rounded-full gradient-hero grid place-items-center mb-6">
                           <Check className="h-6 w-6 text-cream" />
                         </div>
-                        <h3 className="font-display text-2xl font-semibold mb-2">Conversation scheduled</h3>
+                        <h3 className="font-display text-2xl font-semibold mb-2">
+                          Conversation scheduled
+                        </h3>
                         <p className="text-muted-foreground">
-                          Thanks — your request has been sent. Alpna's team will follow up shortly to confirm a time.
+                          Thanks — your request has been sent. Alpna's team will follow up shortly
+                          to confirm a time.
                         </p>
                       </motion.div>
                     ) : (
@@ -324,26 +401,57 @@ function AlpnaSpeakerPage() {
                         className="space-y-10 overflow-hidden"
                       >
                         <div>
-                          <h3 className="font-display text-2xl font-semibold mb-1">Schedule a conversation</h3>
-                          <p className="text-sm text-muted-foreground">Share your event details and we'll follow up to confirm.</p>
+                          <h3 className="font-display text-2xl font-semibold mb-1">
+                            Schedule a conversation
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            Share your event details and we'll follow up to confirm.
+                          </p>
                         </div>
 
                         <div className="space-y-6">
                           <h4 className="font-display text-lg font-semibold">About the event</h4>
                           <LabeledInput label="Event Name" name="eventName" required />
                           <div className="grid md:grid-cols-2 gap-6">
-                            <LabeledInput label="Preferred Event Date" name="eventDate" type="date" required />
-                            <LabeledInput label="Event Format" name="eventFormat" as="select" options={EVENT_FORMATS} required />
+                            <LabeledInput
+                              label="Preferred Event Date"
+                              name="eventDate"
+                              type="date"
+                              required
+                            />
+                            <LabeledInput
+                              label="Event Format"
+                              name="eventFormat"
+                              as="select"
+                              options={EVENT_FORMATS}
+                              required
+                            />
                           </div>
-                          <LabeledInput label="Event Location" name="eventLocation" placeholder="City, State / Virtual" />
+                          <LabeledInput
+                            label="Event Location"
+                            name="eventLocation"
+                            placeholder="City, State / Virtual"
+                          />
                           <div className="grid md:grid-cols-2 gap-6">
-                            <LabeledInput label="Estimated Audience Size" name="audienceSize" as="select" options={AUDIENCE_SIZES} />
-                            <LabeledInput label="Budget Range" name="budgetRange" as="select" options={BUDGET_RANGES} />
+                            <LabeledInput
+                              label="Estimated Audience Size"
+                              name="audienceSize"
+                              as="select"
+                              options={AUDIENCE_SIZES}
+                            />
+                            <LabeledInput
+                              label="Budget Range"
+                              name="budgetRange"
+                              as="select"
+                              options={BUDGET_RANGES}
+                            />
                           </div>
                         </div>
 
                         <div className="space-y-6">
-                          <h4 className="font-display text-lg font-semibold">About the organization</h4>
+                          <h4 className="font-display text-lg font-semibold">
+                            About the organization
+                          </h4>
                           <LabeledInput label="Organization Name" name="organization" required />
                         </div>
 
@@ -355,7 +463,9 @@ function AlpnaSpeakerPage() {
                           </div>
                           <LabeledInput label="Email Address" name="email" type="email" required />
                           <div className="space-y-2">
-                            <label htmlFor="phone" className="block text-sm text-foreground">Phone Number</label>
+                            <label htmlFor="phone" className="block text-sm text-foreground">
+                              Phone Number
+                            </label>
                             <div className="grid grid-cols-[minmax(0,8rem)_1fr] gap-3">
                               <input type="hidden" name="countryCode" value={country.dial} />
                               <CountryCodeSelect value={country} onChange={setCountry} />
@@ -404,6 +514,15 @@ function AlpnaSpeakerPage() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="books"
+        className="py-16 md:py-24 bg-secondary/40 border-t border-border scroll-mt-24"
+      >
+        <div className="container-x">
+          <BooksSection />
         </div>
       </section>
     </>
