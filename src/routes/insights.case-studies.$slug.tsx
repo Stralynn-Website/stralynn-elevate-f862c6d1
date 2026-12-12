@@ -12,17 +12,44 @@ import {
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
 import { CASE_STUDIES, getCaseStudyBySlug } from "../data/case-studies";
 
+const SITE_ORIGIN = "https://stralynn.com";
+
 export const Route = createFileRoute("/insights/case-studies/$slug")({
-  head: () => ({
-    meta: [
-      { title: "Case Studies — Stralynn" },
-      {
-        name: "description",
-        content:
-          "Enterprise case studies demonstrating digital transformation, managed services, and operational modernization across industries.",
-      },
-    ],
-  }),
+  loader: ({ params }) => {
+    const caseStudy = getCaseStudyBySlug(params.slug);
+    return { caseStudy };
+  },
+  head: ({ loaderData, params }) => {
+    const caseStudy = loaderData?.caseStudy ?? getCaseStudyBySlug(params.slug);
+    if (!caseStudy) {
+      return {
+        meta: [
+          { title: "Case Study Not Found | Stralynn" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
+
+    const canonicalUrl = `${SITE_ORIGIN}/insights/case-studies/${caseStudy.slug}`;
+    const seoTitle = `${caseStudy.title} | Stralynn`;
+
+    return {
+      meta: [
+        { title: seoTitle },
+        { name: "description", content: caseStudy.cardDescription },
+        { property: "og:title", content: seoTitle },
+        { property: "og:description", content: caseStudy.cardDescription },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: canonicalUrl },
+        { property: "og:image", content: caseStudy.image },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: seoTitle },
+        { name: "twitter:description", content: caseStudy.cardDescription },
+        { name: "twitter:image", content: caseStudy.image },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl }],
+    };
+  },
   component: CaseStudyDetailPage,
 });
 
@@ -53,7 +80,13 @@ function CaseStudyDetailPage() {
     return <CaseStudyNotFound />;
   }
 
-  const related = CASE_STUDIES.filter((cs) => cs.slug !== caseStudy.slug).slice(0, 2);
+  const related = CASE_STUDIES.filter((cs) => cs.slug !== caseStudy.slug)
+    .sort((a, b) => {
+      const aMatch = a.category === caseStudy.category ? 0 : 1;
+      const bMatch = b.category === caseStudy.category ? 0 : 1;
+      return aMatch - bMatch;
+    })
+    .slice(0, 2);
 
   return (
     <>

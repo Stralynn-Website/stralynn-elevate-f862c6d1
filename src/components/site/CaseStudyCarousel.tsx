@@ -12,7 +12,7 @@ import {
 } from "react";
 import type { CaseStudy, CaseStudyCategory } from "../../data/case-studies";
 
-const AUTOPLAY_INTERVAL_MS = 1500;
+const AUTOPLAY_INTERVAL_MS = 2500;
 // Embla duration ~25 produces a smooth ~450-550ms horizontal slide glide
 const CAROUSEL_TRANSITION_DURATION = 25;
 
@@ -59,22 +59,29 @@ export function CaseStudyCategoryCarousel({
   const updateScrollState = useCallback(() => {
     if (!emblaApi) return;
 
-    const prev = emblaApi.canScrollPrev();
-    const next = emblaApi.canScrollNext();
-    const snapCount = emblaApi.scrollSnapList().length;
+    if (items.length <= 1) {
+      setHasViewportOverflow(false);
+      setCanScrollPrev(false);
+      setCanScrollNext(false);
+      return;
+    }
 
-    // Measure synchronous DOM geometry so overflow detection never lags behind resize/init
-    const viewportWidth = emblaApi.rootNode().getBoundingClientRect().width;
+    const trackWidth = emblaApi.containerNode().getBoundingClientRect().width;
     const totalSlidesWidth = emblaApi
       .slideNodes()
       .reduce((sum, slide) => sum + slide.getBoundingClientRect().width, 0);
-    const geometricOverflow =
-      viewportWidth > 0 && snapCount > 1 && totalSlidesWidth > viewportWidth + 2;
 
-    setCanScrollPrev(prev);
-    setCanScrollNext(next);
-    setHasViewportOverflow(geometricOverflow || (!hasMoreThanThree && (prev || next)));
-  }, [emblaApi, hasMoreThanThree]);
+    // Track has -ml-6 and slides have pl-6, so sum(slideWidths) > trackWidth iff slides exceed viewport slots
+    const overflowDetected = trackWidth > 0 && totalSlidesWidth > trackWidth + 4;
+
+    setHasViewportOverflow(overflowDetected);
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+
+    if (!overflowDetected && emblaApi.selectedScrollSnap() !== 0) {
+      emblaApi.scrollTo(0, true);
+    }
+  }, [emblaApi, items.length]);
 
   // Respect prefers-reduced-motion dynamically without SSR mismatch
   useEffect(() => {
@@ -156,6 +163,15 @@ export function CaseStudyCategoryCarousel({
     emblaApi.on("pointerDown", handlePointerDown);
     emblaApi.on("pointerUp", handlePointerUp);
 
+    let resizeObserver: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+      resizeObserver = new ResizeObserver(() => {
+        updateScrollState();
+      });
+      resizeObserver.observe(containerRef.current);
+    }
+    window.addEventListener("resize", handleReInit);
+
     return () => {
       emblaApi.off("init", handleReInit);
       emblaApi.off("select", handleSelect);
@@ -163,6 +179,8 @@ export function CaseStudyCategoryCarousel({
       emblaApi.off("resize", handleReInit);
       emblaApi.off("pointerDown", handlePointerDown);
       emblaApi.off("pointerUp", handlePointerUp);
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", handleReInit);
     };
   }, [emblaApi, updateScrollState]);
 

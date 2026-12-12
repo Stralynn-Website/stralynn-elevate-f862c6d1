@@ -1,5 +1,5 @@
 export type CaseStudyCategory =
-  "Technology" | "Healthcare" | "Financial Services" | "Private Equity";
+  "Technology" | "Healthcare" | "Private Equity" | "Financial Services";
 
 export interface CaseStudyStat {
   value: string;
@@ -38,8 +38,8 @@ export interface CaseStudy {
 export const CASE_STUDY_CATEGORIES: CaseStudyCategory[] = [
   "Technology",
   "Healthcare",
-  "Financial Services",
   "Private Equity",
+  "Financial Services",
 ];
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -253,75 +253,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     keyTakeaways: [
       "Scaling financial technology providers require an integrated Quote-to-Cash backbone that bridges front-office sales with compliant back-office revenue recognition.",
       "Establishing clear multi-vendor governance and monthly Agile releases ensures complex enterprise transformations deliver continuous value without stalling.",
-    ],
-  },
-  {
-    id: "enterprise-collaboration-migration",
-    slug: "enterprise-collaboration-migration",
-    category: "Private Equity",
-    title: "Enterprise Collaboration Migration Following a PE Acquisition",
-    clientDescriptor: "Fast-Growing Consumer Payment Services Company",
-    cardDescription:
-      "Executed an on-time 3-month transition from Google Suite to Microsoft 365 following PE acquisition, deploying centralized identity and data governance.",
-    image:
-      "https://images.unsplash.com/photo-1554260570-9140fd3b7614?auto=format&fit=crop&w=1600&q=80",
-    stats: [
-      { value: "3 Months", label: "100% on-time delivery from project inception" },
-      { value: "Zero Loss", label: "Seamless migration of user & organizational files" },
-      { value: "100+", label: "Business and IT solution projects delivered" },
-      { value: "M365", label: "Enterprise tenant, SharePoint & Teams deployed" },
-    ],
-    challenge: {
-      overview:
-        "Following acquisition by a private equity firm, a fast-growing consumer payment services company was mandated to transition its entire collaboration and IT infrastructure to Microsoft 365 on an accelerated timeline.",
-      points: [
-        "PE acquisition initiated the mandatory switch to Microsoft 365 to align with institutional enterprise IT policies.",
-        "Incumbent Google Suite environment could not accommodate the acquiring PE firm's required data policies, security classifications, and permission controls.",
-        "Complex conversion required across proprietary Google file formats into native Microsoft Office applications without data loss or downtime.",
-        "Need to preserve organizational and personal files while restructuring department-level access permissions.",
-      ],
-    },
-    approach: {
-      overview:
-        "Stralynn adopted a 'Data-First Approach,' architecting a centralized identity framework and engaging department stakeholders directly to ensure rapid, seamless migration.",
-      points: [
-        "Laid down centralized identity infrastructure for the newly subscribed Microsoft 365 enterprise tenant.",
-        "Adopted a Data-First Approach that ensured seamless, lossless migration of files and user data across personal and organizational repositories.",
-        "Engaged department stakeholders to map out permissions, information architecture, and collaboration requirements for each business unit.",
-        "Designed custom role-based SharePoint sites and Teams collaboration channels aligned with PE governance.",
-      ],
-    },
-    implementation: {
-      overview:
-        "The migration converted all user mailboxes, calendars, drives, and permissions to Microsoft 365 within an aggressive 90-day window.",
-      points: [
-        "Provisioned and secured the enterprise Microsoft 365 tenant with centralized single sign-on (SSO) and multi-factor authentication (MFA).",
-        "Migrated and converted legacy Google Docs, Sheets, and Slides into native Microsoft 365 formats with full data fidelity.",
-        "Custom-built departmental SharePoint intranet portals and Microsoft Teams channels configured with granular permission policies.",
-        "Executed comprehensive user communication, change management, and role-based training to ensure seamless day-one adoption.",
-      ],
-    },
-    outcomes: {
-      overview:
-        "Stralynn delivered the migration on schedule in exactly three months, establishing full compliance with PE data standards while enhancing workforce productivity.",
-      points: [
-        "Completed the enterprise-wide migration on time in exactly 3 months.",
-        "Successfully leveraged Microsoft's enterprise office application suite across all business units.",
-        "Deployed custom-built SharePoint sites and Teams channels with enterprise-grade permission governance.",
-        "Demonstrated measurable increases in customer and workforce productivity.",
-        "Delivered 100+ business and IT solution projects within the broader transformation roadmap.",
-      ],
-    },
-    technologies: [
-      "Microsoft 365",
-      "SharePoint Online",
-      "Microsoft Teams",
-      "Azure Active Directory / Entra ID",
-      "Data Migration Tooling",
-    ],
-    keyTakeaways: [
-      "Private equity carve-outs and post-acquisition platform migrations require a Data-First approach that establishes identity governance before moving content.",
-      "Collaborative stakeholder engagement combined with structured Agile migration sprints enables complete platform transitions within 90 days.",
     ],
   },
   {
@@ -649,7 +580,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "enterprise-architecture-ma-transformation",
     slug: "enterprise-architecture-ma-transformation",
-    category: "Technology",
+    category: "Private Equity",
     title: "Enterprise Architecture Transformation Following Mergers & Acquisitions",
     clientDescriptor: "Leading SaaS Provider",
     cardDescription:
@@ -782,6 +713,75 @@ export const CASE_STUDIES: CaseStudy[] = [
     keyTakeaways: [
       "Structuring corporate spin-off separations into phased releases for business applications and employee services protects day-to-day continuity.",
       "Rigorous dependency mapping and data integrity checks across CRM, ERP, identity, and collaboration stacks ensure clean operational independence.",
+    ],
+  },
+  {
+    id: "enterprise-collaboration-migration",
+    slug: "enterprise-collaboration-migration",
+    category: "Private Equity",
+    title: "Enterprise Collaboration Migration Following a PE Acquisition",
+    clientDescriptor: "Fast-Growing Consumer Payment Services Company",
+    cardDescription:
+      "Executed an on-time 3-month transition from Google Suite to Microsoft 365 following PE acquisition, deploying centralized identity and data governance.",
+    image:
+      "https://images.unsplash.com/photo-1554260570-9140fd3b7614?auto=format&fit=crop&w=1600&q=80",
+    stats: [
+      { value: "3 Months", label: "100% on-time delivery from project inception" },
+      { value: "Zero Loss", label: "Seamless migration of user & organizational files" },
+      { value: "100+", label: "Business and IT solution projects delivered" },
+      { value: "M365", label: "Enterprise tenant, SharePoint & Teams deployed" },
+    ],
+    challenge: {
+      overview:
+        "Following acquisition by a private equity firm, a fast-growing consumer payment services company was mandated to transition its entire collaboration and IT infrastructure to Microsoft 365 on an accelerated timeline.",
+      points: [
+        "PE acquisition initiated the mandatory switch to Microsoft 365 to align with institutional enterprise IT policies.",
+        "Incumbent Google Suite environment could not accommodate the acquiring PE firm's required data policies, security classifications, and permission controls.",
+        "Complex conversion required across proprietary Google file formats into native Microsoft Office applications without data loss or downtime.",
+        "Need to preserve organizational and personal files while restructuring department-level access permissions.",
+      ],
+    },
+    approach: {
+      overview:
+        "Stralynn adopted a 'Data-First Approach,' architecting a centralized identity framework and engaging department stakeholders directly to ensure rapid, seamless migration.",
+      points: [
+        "Laid down centralized identity infrastructure for the newly subscribed Microsoft 365 enterprise tenant.",
+        "Adopted a Data-First Approach that ensured seamless, lossless migration of files and user data across personal and organizational repositories.",
+        "Engaged department stakeholders to map out permissions, information architecture, and collaboration requirements for each business unit.",
+        "Designed custom role-based SharePoint sites and Teams collaboration channels aligned with PE governance.",
+      ],
+    },
+    implementation: {
+      overview:
+        "The migration converted all user mailboxes, calendars, drives, and permissions to Microsoft 365 within an aggressive 90-day window.",
+      points: [
+        "Provisioned and secured the enterprise Microsoft 365 tenant with centralized single sign-on (SSO) and multi-factor authentication (MFA).",
+        "Migrated and converted legacy Google Docs, Sheets, and Slides into native Microsoft 365 formats with full data fidelity.",
+        "Custom-built departmental SharePoint intranet portals and Microsoft Teams channels configured with granular permission policies.",
+        "Executed comprehensive user communication, change management, and role-based training to ensure seamless day-one adoption.",
+      ],
+    },
+    outcomes: {
+      overview:
+        "Stralynn delivered the migration on schedule in exactly three months, establishing full compliance with PE data standards while enhancing workforce productivity.",
+      points: [
+        "Completed the enterprise-wide migration on time in exactly 3 months.",
+        "Successfully leveraged Microsoft's enterprise office application suite across all business units.",
+        "Deployed custom-built SharePoint sites and Teams channels with enterprise-grade permission governance.",
+        "Demonstrated measurable increases in customer and workforce productivity.",
+        "Delivered 100+ business and IT solution projects within the broader transformation roadmap.",
+      ],
+    },
+    technologies: [
+      "Microsoft 365",
+      "SharePoint Online",
+      "Microsoft Teams",
+      "Azure Active Directory / Entra ID",
+      "Data Migration Tooling",
+    ],
+    keyTakeaways: [
+      "Private equity carve-outs and post-acquisition platform migrations require a Data-First approach that establishes identity governance before moving content.",
+      "Collaborative stakeholder engagement combined with structured Agile migration sprints enables complete platform transitions within 90 days.",
     ],
   },
 ];
