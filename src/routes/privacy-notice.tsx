@@ -7,7 +7,11 @@ export const Route = createFileRoute("/privacy-notice")({
   head: () => ({
     meta: [
       { title: "Privacy Notice — Stralynn" },
-      { name: "description", content: "How Stralynn Consulting Services collects, uses, and protects information submitted through this website." },
+      {
+        name: "description",
+        content:
+          "How Stralynn Consulting Services collects, uses, and protects information submitted through this website.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -33,7 +37,7 @@ const sections = [
   },
   {
     heading: "Cookies & Analytics",
-    body: "This site may use cookies or similar technologies to understand site usage and improve the visitor experience. You can control cookie preferences through your browser settings.",
+    body: "Essential browser functionality is used to support navigation, forms, and saving your privacy preference. When enabled in production, optional Google Analytics 4 is loaded only after you choose Accept Analytics via our Cookie Preferences control, with advertising personalization, Google Signals, and remarketing disabled. You may withdraw or update your choice at any time using the Cookie Preferences link in the footer or manage cookies through your browser settings. Our Cookie Preferences control governs only Stralynn's optional analytics and does not manage third-party services such as embedded videos or external links.",
   },
   {
     heading: "Contact Us",
@@ -52,12 +56,22 @@ function PrivacyNoticePage() {
 
       <section className="py-20 md:py-28">
         <div className="container-x max-w-3xl">
-          <Link to="/contact" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-10 transition-colors">
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-10 transition-colors"
+          >
             <ArrowLeft className="h-4 w-4" /> Back to Contact
           </Link>
 
           <Reveal>
-            <p className="text-sm text-muted-foreground mb-12">Last updated: {new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}</p>
+            <p className="text-sm text-muted-foreground mb-12">
+              Last updated:{" "}
+              {new Date().toLocaleDateString(undefined, {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </p>
           </Reveal>
 
           <Reveal>

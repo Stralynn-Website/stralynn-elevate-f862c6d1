@@ -14,6 +14,8 @@ import stralynnLogo from "../assets/stralynn-logo.avif";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
+import { GoogleAnalytics } from "../components/analytics/GoogleAnalytics";
+import { CookieConsent } from "../components/analytics/CookieConsent";
 
 function NotFoundComponent() {
   return (
@@ -130,11 +132,13 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
+      <GoogleAnalytics />
       <Nav />
       <main className="min-h-screen">
         <Outlet />
       </main>
       <Footer />
+      <CookieConsent />
     </QueryClientProvider>
   );
 }

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import stralynnLogo from "../../assets/stralynn-logo.avif";
+import { openCookiePreferences } from "../analytics/analytics-config";
 
 const socials = [
   {
@@ -116,7 +117,22 @@ export function Footer() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-cream/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-cream/50">
-          <div>© {new Date().getFullYear()} Stralynn Consulting. All rights reserved.</div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span>© {new Date().getFullYear()} Stralynn Consulting. All rights reserved.</span>
+            <Link
+              to="/privacy-notice"
+              className="text-cream/65 hover:text-cream transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow"
+            >
+              Privacy Notice
+            </Link>
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="text-cream/65 hover:text-cream transition-colors cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow"
+            >
+              Cookie Preferences
+            </button>
+          </div>
           <Link
             to="https://calendar.app.google/8MA2wV1iHwWdNoHB9"
             className="group inline-flex items-center gap-2 text-cream hover:text-cream/80"
