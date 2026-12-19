@@ -148,9 +148,9 @@ export function CookieConsent() {
       role="region"
       aria-labelledby="cookie-consent-heading"
       aria-describedby="cookie-consent-description"
-      className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:left-6 sm:bottom-6 z-40 sm:w-[calc(100vw-3rem)] sm:max-w-[540px] rounded-2xl border border-border bg-card/98 backdrop-blur-md text-card-foreground shadow-elegant p-4 sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:left-6 sm:bottom-6 z-40 sm:w-[calc(100vw-3rem)] sm:max-w-[440px] rounded-2xl border border-border bg-card/98 backdrop-blur-md text-card-foreground shadow-elegant p-4 sm:p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-azure/10 text-azure">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -158,9 +158,9 @@ export function CookieConsent() {
           <div>
             <h2
               id="cookie-consent-heading"
-              className="font-display text-base font-semibold tracking-tight text-foreground leading-snug"
+              className="font-display text-[15px] sm:text-base font-semibold tracking-tight text-foreground leading-snug"
             >
-              Cookie &amp; Analytics Preferences
+              Your Privacy Matters
             </h2>
             {openedManually && (
               <p className="font-sans text-xs text-muted-foreground mt-0.5">
@@ -185,39 +185,36 @@ export function CookieConsent() {
 
       <div
         id="cookie-consent-description"
-        className="mt-2.5 sm:mt-3 space-y-1.5 sm:space-y-2 font-sans text-[12px] sm:text-[13px] text-muted-foreground leading-relaxed"
+        className="mt-2.5 space-y-1.5 font-sans text-[12px] sm:text-[13px] text-muted-foreground leading-relaxed"
       >
+        <p>We use essential technologies to ensure our website functions properly.</p>
         <p>
-          <strong className="font-semibold text-foreground">Essential functionality</strong> is
-          always active to support navigation, forms, and saving your privacy preference.
+          Optional analytics help us understand website usage and improve your browsing experience.
+          These are enabled only with your consent.
         </p>
         <p>
-          <strong className="font-semibold text-foreground">Optional analytics</strong> (Google
-          Analytics 4) is loaded only if you accept, helping us understand general site traffic
-          without advertising personalization or remarketing. This choice applies only to
-          Stralynn&apos;s optional analytics and does not manage third-party services such as
-          embedded videos or external links.{" "}
+          You can change your preferences at any time.{" "}
           <Link
             to="/privacy-notice"
-            className="font-medium text-azure underline underline-offset-2 hover:text-navy transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="font-medium text-azure underline underline-offset-2 hover:text-navy transition-colors rounded-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Privacy Notice
           </Link>
         </p>
       </div>
 
-      <div className="mt-3.5 sm:mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+      <div className="mt-3.5 grid grid-cols-2 gap-2.5">
         <button
           type="button"
           onClick={handleReject}
-          className="inline-flex min-h-[42px] items-center justify-center rounded-full border-2 border-navy bg-background px-4 py-2 text-xs sm:text-sm font-semibold text-navy hover:bg-navy hover:text-cream transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="inline-flex min-h-[40px] items-center justify-center rounded-full border-2 border-navy bg-background px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-navy hover:bg-navy hover:text-cream transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          Reject Optional Cookies
+          Reject Optional
         </button>
         <button
           type="button"
           onClick={handleAccept}
-          className="inline-flex min-h-[42px] items-center justify-center rounded-full border-2 border-navy bg-background px-4 py-2 text-xs sm:text-sm font-semibold text-navy hover:bg-navy hover:text-cream transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="inline-flex min-h-[40px] items-center justify-center rounded-full border-2 border-navy bg-background px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-navy hover:bg-navy hover:text-cream transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           Accept Analytics
         </button>
