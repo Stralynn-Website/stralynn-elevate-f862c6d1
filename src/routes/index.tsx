@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
 import {
   ArrowUpRight,
   ArrowDown,
-  Sparkles,
   Workflow,
   Brain,
   Handshake,
@@ -136,81 +135,124 @@ const leadershipSignals = [
 
 function Home() {
   const heroRef = useRef<HTMLDivElement>(null);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const shouldReduceMotion = useReducedMotion() === true;
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 96]);
+  const parallaxOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    if (shouldReduceMotion) {
+      video.pause();
+      video.currentTime = 0;
+    } else {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // Autoplay may be blocked by browser policy; poster remains visible.
+        });
+      }
+    }
+  }, [shouldReduceMotion]);
 
   return (
     <>
       {/* HERO */}
       <section
         ref={heroRef}
-        className="relative min-h-screen overflow-hidden gradient-hero text-cream"
+        className="relative min-h-[640px] lg:min-h-[90vh] flex flex-col justify-center overflow-hidden gradient-hero text-cream"
       >
         <video
+          ref={heroVideoRef}
           autoPlay
           muted
           loop
           playsInline
+          aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-40"
           src="https://videos.pexels.com/video-files/3252919/3252919-hd_1920_1080_25fps.mp4"
           poster="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=2000&q=80"
         />
         <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-navy-deep/40 via-navy-deep/60 to-navy-deep"
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-navy-deep/62 via-navy-deep/58 to-navy-deep/95"
         />
         <div
-          aria-hidden
-          className="absolute inset-0 [background:radial-gradient(900px_500px_at_70%_20%,oklch(0.72_0.14_220/.35),transparent_60%)]"
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-navy-deep/68 via-navy-deep/30 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 [background:radial-gradient(760px_420px_at_75%_24%,oklch(0.72_0.14_220/.2),transparent_65%)]"
         />
 
-        <motion.div style={{ y, opacity }} className="relative container-x pt-40 md:pt-48 pb-32">
-          <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-cream/5 backdrop-blur px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-cream/85">
-              <Sparkles className="h-3.5 w-3.5 text-cyan-glow" />
-              Specialized IT consulting for the AI era
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h1 className="mt-8 font-display text-5xl md:text-6xl lg:text-[78px] font-semibold leading-[1.03] tracking-[-0.03em] max-w-5xl">
-              Enterprise{" "}
-              <span className="font-editorial italic font-normal gradient-accent-text">
-                AI Transformation
+        <motion.div
+          style={shouldReduceMotion ? undefined : { y: parallaxY, opacity: parallaxOpacity }}
+          className="relative container-x pt-36 pb-24 sm:pt-40 sm:pb-28 lg:pt-36 lg:pb-24"
+        >
+          <div className="max-w-5xl">
+            <p className="hero-enter inline-flex items-center rounded-full border border-cream/25 bg-navy-deep/45 backdrop-blur-sm px-4 py-1.5 font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-cyan-glow">
+              STRATEGY. TECHNOLOGY. EXECUTION.
+            </p>
+
+            <h1 className="hero-enter hero-enter-delay-1 mt-6 sm:mt-7 font-display text-[2.15rem] sm:text-[2.75rem] md:text-[3.15rem] lg:text-[4.15rem] xl:text-[4.5rem] font-semibold leading-[1.06] tracking-[-0.028em] text-cream">
+              <span className="block">Transform with confidence.</span>
+              <span className="block mt-1.5 sm:mt-2 font-editorial italic font-normal text-cyan-glow tracking-[-0.01em]">
+                Deliver measurable impact.
               </span>
             </h1>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-8 max-w-2xl text-lg md:text-xl text-cream/75 leading-relaxed">
-              Stralynn executes specialized IT consulting services, driving complex Enterprise
-              modernizations, Salesforce implementations, and data migrations for Private Equity
-              backed enterprises and public sector organizations.
+
+            <p className="hero-enter hero-enter-delay-2 mt-6 sm:mt-7 max-w-2xl font-sans text-base sm:text-lg md:text-[19px] text-cream/90 leading-[1.65] font-normal">
+              We help enterprises and public sector organizations navigate complex transformations
+              through enterprise AI, digital modernization, strategic advisory, and technology
+              execution.
             </p>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <div className="mt-12 flex flex-wrap gap-4">
+
+            <div className="hero-enter hero-enter-delay-3 mt-9 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-cream text-navy-deep px-6 py-3.5 text-sm font-semibold hover:bg-cream/90 transition-all"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-cream text-navy-deep px-7 py-3.5 text-sm font-semibold shadow-soft hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
               >
-                Schedule a conversation
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span>Schedule a Conversation</span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </Link>
+
+              <a
+                href="#services"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-cream/35 bg-navy-deep/25 backdrop-blur-xs text-cream px-7 py-3.5 text-sm font-semibold hover:bg-cream/15 hover:border-cream/65 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
+              >
+                <span>Explore Our Services</span>
+                <ArrowDown
+                  className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
-          </Reveal>
+          </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-cream/70"
+        <a
+          href="#services"
+          aria-label="Scroll to services"
+          className="hidden sm:flex absolute bottom-7 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-cream/75 hover:text-cream transition-colors rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow"
         >
-          <span className="text-[10px] uppercase tracking-[0.25em]">Scroll</span>
-          <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.8 }}>
-            <ArrowDown className="h-4 w-4" />
+          <span className="text-[10px] font-medium uppercase tracking-[0.25em]">Scroll</span>
+          <motion.div
+            animate={shouldReduceMotion ? undefined : { y: [0, 6, 0] }}
+            transition={
+              shouldReduceMotion
+                ? undefined
+                : { repeat: Infinity, duration: 2.2, ease: "easeInOut" }
+            }
+          >
+            <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </motion.div>
-        </motion.div>
+        </a>
       </section>
 
       {/* MARQUEE / TRUST */}
@@ -396,7 +438,7 @@ function Home() {
       </section>
 
       {/* SERVICES */}
-      <section className="py-24 md:py-32">
+      <section id="services" className="py-24 md:py-32 scroll-mt-24">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-14">
             <Reveal>
