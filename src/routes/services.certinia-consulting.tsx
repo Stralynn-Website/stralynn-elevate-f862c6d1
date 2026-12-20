@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Settings2, RefreshCw, Plug, ArrowRightLeft, LifeBuoy, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
+import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
 
 export const Route = createFileRoute("/services/certinia-consulting")({
   head: () => ({
@@ -170,6 +171,13 @@ function Page() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ADVISORY CALLOUT */}
+      <section className="pb-12">
+        <div className="container-x">
+          <BoardAdvisoryCallout description="Need executive-level alignment on financial visibility, PSA operating models, and technology governance before implementing Certinia?" />
         </div>
       </section>
 

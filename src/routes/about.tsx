@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
+import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
 import {
   ArrowUpRight, Heart, MessageCircle, Target, Lightbulb, BookOpen, ScanSearch,
   Zap, Boxes, Gauge, Handshake, Rocket, Database, Cloud, Server, LayoutDashboard,
@@ -266,6 +267,12 @@ function AboutPage() {
                 <div className="text-sm text-cream/70">Chairman & CEO</div>
               </div>
             </div>
+          </Reveal>
+          <Reveal delay={0.25}>
+            <BoardAdvisoryCallout
+              className="mt-10 max-w-3xl"
+              description="Seeking board-level or executive guidance on AI governance, enterprise technology strategy, or transformation priorities?"
+            />
           </Reveal>
         </div>
       </section>

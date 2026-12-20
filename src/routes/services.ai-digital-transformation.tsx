@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ClipboardCheck, Search, Bot, Plug, TrendingUp, CheckCircle2 } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
+import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
 
 export const Route = createFileRoute("/services/ai-digital-transformation")({
   head: () => ({
@@ -189,6 +190,13 @@ function Page() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ADVISORY CALLOUT */}
+      <section className="pb-12">
+        <div className="container-x">
+          <BoardAdvisoryCallout description="Aligning your board and executive leadership team on AI governance, investment priorities, and enterprise risk before full-scale deployment." />
         </div>
       </section>
 

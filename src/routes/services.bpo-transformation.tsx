@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Search, Bot, Plug, Users, CheckCircle2 } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
+import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
 import bpoImage from "../assets/services/bpo-transformation.jpeg";
 
 export const Route = createFileRoute("/services/bpo-transformation")({
@@ -175,6 +176,13 @@ function Page() {
               </StaggerItem>
             ))}
           </Stagger>
+        </div>
+      </section>
+
+      {/* ADVISORY CALLOUT */}
+      <section className="pb-16">
+        <div className="container-x">
+          <BoardAdvisoryCallout description="Seeking executive alignment on operating model redesign, AI governance, and transformation pacing before modernizing outsourced operations?" />
         </div>
       </section>
 

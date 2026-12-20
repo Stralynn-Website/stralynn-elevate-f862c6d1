@@ -25,6 +25,7 @@ import { Route as IndustriesTechnologyRouteImport } from './routes/industries.te
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as ServicesAiDigitalTransformationRouteImport } from './routes/services.ai-digital-transformation'
+import { Route as ServicesBoardLeadershipAdvisoryRouteImport } from './routes/services.board-leadership-advisory'
 import { Route as ServicesBpoTransformationRouteImport } from './routes/services.bpo-transformation'
 import { Route as ServicesCertiniaConsultingRouteImport } from './routes/services.certinia-consulting'
 import { Route as ServicesEnterpriseImplementationsRouteImport } from './routes/services.enterprise-implementations'
@@ -116,6 +117,12 @@ const ServicesAiDigitalTransformationRoute =
     path: '/services/ai-digital-transformation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesBoardLeadershipAdvisoryRoute =
+  ServicesBoardLeadershipAdvisoryRouteImport.update({
+    id: '/services/board-leadership-advisory',
+    path: '/services/board-leadership-advisory',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesBpoTransformationRoute =
   ServicesBpoTransformationRouteImport.update({
     id: '/services/bpo-transformation',
@@ -177,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/industries/technology': typeof IndustriesTechnologyRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/ai-digital-transformation': typeof ServicesAiDigitalTransformationRoute
+  '/services/board-leadership-advisory': typeof ServicesBoardLeadershipAdvisoryRoute
   '/services/bpo-transformation': typeof ServicesBpoTransformationRoute
   '/services/certinia-consulting': typeof ServicesCertiniaConsultingRoute
   '/services/enterprise-implementations': typeof ServicesEnterpriseImplementationsRoute
@@ -203,6 +211,7 @@ export interface FileRoutesByTo {
   '/industries/technology': typeof IndustriesTechnologyRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/ai-digital-transformation': typeof ServicesAiDigitalTransformationRoute
+  '/services/board-leadership-advisory': typeof ServicesBoardLeadershipAdvisoryRoute
   '/services/bpo-transformation': typeof ServicesBpoTransformationRoute
   '/services/certinia-consulting': typeof ServicesCertiniaConsultingRoute
   '/services/enterprise-implementations': typeof ServicesEnterpriseImplementationsRoute
@@ -230,6 +239,7 @@ export interface FileRoutesById {
   '/industries/technology': typeof IndustriesTechnologyRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/ai-digital-transformation': typeof ServicesAiDigitalTransformationRoute
+  '/services/board-leadership-advisory': typeof ServicesBoardLeadershipAdvisoryRoute
   '/services/bpo-transformation': typeof ServicesBpoTransformationRoute
   '/services/certinia-consulting': typeof ServicesCertiniaConsultingRoute
   '/services/enterprise-implementations': typeof ServicesEnterpriseImplementationsRoute
@@ -258,6 +268,7 @@ export interface FileRouteTypes {
     | '/industries/technology'
     | '/insights/$slug'
     | '/services/ai-digital-transformation'
+    | '/services/board-leadership-advisory'
     | '/services/bpo-transformation'
     | '/services/certinia-consulting'
     | '/services/enterprise-implementations'
@@ -284,6 +295,7 @@ export interface FileRouteTypes {
     | '/industries/technology'
     | '/insights/$slug'
     | '/services/ai-digital-transformation'
+    | '/services/board-leadership-advisory'
     | '/services/bpo-transformation'
     | '/services/certinia-consulting'
     | '/services/enterprise-implementations'
@@ -310,6 +322,7 @@ export interface FileRouteTypes {
     | '/industries/technology'
     | '/insights/$slug'
     | '/services/ai-digital-transformation'
+    | '/services/board-leadership-advisory'
     | '/services/bpo-transformation'
     | '/services/certinia-consulting'
     | '/services/enterprise-implementations'
@@ -337,6 +350,7 @@ export interface RootRouteChildren {
   IndustriesTechnologyRoute: typeof IndustriesTechnologyRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   ServicesAiDigitalTransformationRoute: typeof ServicesAiDigitalTransformationRoute
+  ServicesBoardLeadershipAdvisoryRoute: typeof ServicesBoardLeadershipAdvisoryRoute
   ServicesBpoTransformationRoute: typeof ServicesBpoTransformationRoute
   ServicesCertiniaConsultingRoute: typeof ServicesCertiniaConsultingRoute
   ServicesEnterpriseImplementationsRoute: typeof ServicesEnterpriseImplementationsRoute
@@ -463,6 +477,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesAiDigitalTransformationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/board-leadership-advisory': {
+      id: '/services/board-leadership-advisory'
+      path: '/services/board-leadership-advisory'
+      fullPath: '/services/board-leadership-advisory'
+      preLoaderRoute: typeof ServicesBoardLeadershipAdvisoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/bpo-transformation': {
       id: '/services/bpo-transformation'
       path: '/services/bpo-transformation'
@@ -537,6 +558,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesTechnologyRoute: IndustriesTechnologyRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   ServicesAiDigitalTransformationRoute: ServicesAiDigitalTransformationRoute,
+  ServicesBoardLeadershipAdvisoryRoute: ServicesBoardLeadershipAdvisoryRoute,
   ServicesBpoTransformationRoute: ServicesBpoTransformationRoute,
   ServicesCertiniaConsultingRoute: ServicesCertiniaConsultingRoute,
   ServicesEnterpriseImplementationsRoute:

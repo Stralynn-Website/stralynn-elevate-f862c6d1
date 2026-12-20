@@ -20,6 +20,11 @@ const NAV: NavItem[] = [
     label: "Services",
     children: [
       {
+        label: "Board & Leadership Advisory",
+        to: "/services/board-leadership-advisory",
+        desc: "Strategic guidance for boards, CEOs, CIOs, and executive leaders.",
+      },
+      {
         label: "AI Digital Transformation",
         to: "/services/ai-digital-transformation",
         desc: "Enterprise AI, automation & data platforms",

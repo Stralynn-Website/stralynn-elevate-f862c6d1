@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -15,6 +15,7 @@ import { Reveal } from "../components/site/Reveal";
 import { COUNTRY_CODES, type CountryCode } from "../lib/country-codes";
 import { CountryCodeSelect } from "../components/site/CountryCodeSelect";
 import { BooksSection } from "../components/site/BooksSection";
+import { ADVISORY_ROUTE } from "../data/board-advisory";
 import alpnaPortrait from "../assets/leadership/alpna-doshi.jpeg";
 
 export const Route = createFileRoute("/alpna")({
@@ -293,8 +294,36 @@ function AlpnaSpeakerPage() {
               </div>
             </Reveal>
 
+            <Reveal delay={0.04}>
+              <div className="rounded-2xl border border-azure/25 bg-azure/5 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="max-w-xl">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-azure mb-1.5">
+                    Executive Advisory
+                  </div>
+                  <h2 className="font-display text-xl font-semibold text-foreground leading-snug">
+                    Board &amp; Leadership Advisory
+                  </h2>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                    Explore strategic advisory opportunities informed by Alpna&apos;s experience in
+                    corporate governance, global executive leadership, private equity operations,
+                    and enterprise technology transformation.
+                  </p>
+                </div>
+                <Link
+                  to={ADVISORY_ROUTE}
+                  className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full gradient-hero text-cream px-5 py-2.5 text-sm font-semibold hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span>Explore Advisory Services</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </Reveal>
+
             <Reveal delay={0.05}>
-              <div>
+              <div id="speaking" className="scroll-mt-28">
                 <div className="eyebrow mb-3">Speaking Topics</div>
                 <div className="flex flex-wrap gap-2">
                   {TOPICS.map((t) => (

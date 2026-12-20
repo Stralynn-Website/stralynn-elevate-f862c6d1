@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
+import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
 import { usePageContent } from "../hooks/use-page-content";
 
 export const Route = createFileRoute("/industries/public-sector")({
@@ -355,6 +356,13 @@ function Page() {
               </figcaption>
             </figure>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ADVISORY CALLOUT */}
+      <section className="pb-16">
+        <div className="container-x">
+          <BoardAdvisoryCallout description="Advising public sector executives and oversight leaders on responsible innovation and modernization." />
         </div>
       </section>
 

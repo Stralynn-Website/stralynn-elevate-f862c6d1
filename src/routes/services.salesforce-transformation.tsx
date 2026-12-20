@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, TrendingUp, Headset, Megaphone, BarChart3, Code2, RefreshCw, Bot, GraduationCap, CheckCircle2 } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
+import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
 
 export const Route = createFileRoute("/services/salesforce-transformation")({
   head: () => ({
@@ -172,6 +173,13 @@ function Page() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ADVISORY CALLOUT */}
+      <section className="pb-12">
+        <div className="container-x">
+          <BoardAdvisoryCallout description="Aligning executive sponsors and board stakeholders on CRM investment priorities, Agentforce governance, and enterprise adoption ahead of rollout." />
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Cloud, Database, Briefcase } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
+import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
 
 export const Route = createFileRoute("/services/enterprise-implementations")({
   head: () => ({
@@ -172,6 +173,13 @@ function Page() {
               </StaggerItem>
             ))}
           </Stagger>
+        </div>
+      </section>
+
+      {/* ADVISORY CALLOUT */}
+      <section className="pb-24">
+        <div className="container-x">
+          <BoardAdvisoryCallout description="Need board- or C-suite-level guidance on platform investment priorities, architecture governance, and risk oversight ahead of implementation?" />
         </div>
       </section>
     </>

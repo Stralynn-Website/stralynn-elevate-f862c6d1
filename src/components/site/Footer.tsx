@@ -25,6 +25,7 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
   {
     title: "Services",
     links: [
+      { label: "Board & Leadership Advisory", to: "/services/board-leadership-advisory" },
       { label: "AI Digital Transformation", to: "/services/ai-digital-transformation" },
       { label: "M&A Advisory", to: "/services/ma-advisory" },
       { label: "BPO Transformation", to: "/services/bpo-transformation" },

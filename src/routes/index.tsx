@@ -20,11 +20,13 @@ import {
   GaugeCircle,
   ClipboardCheck,
   BookOpen,
+  Compass,
 } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
 import { EventsSection } from "../components/site/EventsSection";
 import { HomeBooksSection } from "../components/site/HomeBooksSection";
 import { HomeCsrSection } from "../components/site/HomeCsrSection";
+import { ADVISORY_ROUTE } from "../data/board-advisory";
 import { usePageContent } from "../hooks/use-page-content";
 import alpnaPortrait from "../assets/leadership/alpna-doshi.jpeg";
 
@@ -387,12 +389,19 @@ function Home() {
               </blockquote>
             </Reveal>
             <Reveal delay={0.2}>
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/alpna"
                   className="group inline-flex items-center gap-2 rounded-full bg-cream text-navy-deep px-6 py-3.5 text-sm font-semibold hover:bg-cream/90 transition-all shadow-lg hover:shadow-cyan-glow/20"
                 >
                   Schedule a meeting
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+                <Link
+                  to={ADVISORY_ROUTE}
+                  className="group inline-flex items-center gap-2 rounded-full border border-cream/30 bg-cream/5 px-6 py-3.5 text-sm font-semibold text-cream hover:bg-cream/10 hover:border-cream/50 transition-all"
+                >
+                  Explore Board &amp; Leadership Advisory
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </div>
@@ -488,6 +497,36 @@ function Home() {
               </StaggerItem>
             ))}
           </Stagger>
+
+          <Reveal delay={0.1}>
+            <Link
+              to={ADVISORY_ROUTE}
+              className="group mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-7 md:p-8 rounded-2xl bg-card border border-border hover:border-azure/40 hover-lift transition-all"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-start gap-5 max-w-3xl">
+                <div className="h-12 w-12 rounded-xl gradient-hero grid place-items-center shrink-0">
+                  <Compass className="h-5 w-5 text-cream" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="eyebrow mb-1.5">Executive &amp; Board Offering</div>
+                  <h3 className="font-display text-xl md:text-2xl font-semibold text-foreground">
+                    Board &amp; Leadership Advisory
+                  </h3>
+                  <p className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed">
+                    Strategic guidance for boards and executive leaders navigating AI governance,
+                    technology investment, enterprise risk, and business transformation.
+                  </p>
+                </div>
+              </div>
+              <div className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-azure transition-colors">
+                Explore Advisory Services
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </div>
+            </Link>
+          </Reveal>
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Settings2, ArrowRightLeft, Wrench, Plug, LifeBuoy, CheckCircle2 } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
+import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
 
 export const Route = createFileRoute("/services/netsuite-consulting")({
   head: () => ({
@@ -175,6 +176,13 @@ function Page() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ADVISORY CALLOUT */}
+      <section className="pb-12">
+        <div className="container-x">
+          <BoardAdvisoryCallout description="Looking for executive guidance on ERP modernization economics, financial governance, and transformation oversight prior to NetSuite deployment?" />
         </div>
       </section>
 
