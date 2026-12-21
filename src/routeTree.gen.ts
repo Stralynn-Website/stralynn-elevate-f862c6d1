@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiReadinessAssessmentRouteImport } from './routes/ai-readiness-assessment'
 import { Route as AlpnaRouteImport } from './routes/alpna'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CsrRouteImport } from './routes/csr'
@@ -43,6 +44,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiReadinessAssessmentRoute = AiReadinessAssessmentRouteImport.update({
+  id: '/ai-readiness-assessment',
+  path: '/ai-readiness-assessment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlpnaRoute = AlpnaRouteImport.update({
@@ -172,6 +178,7 @@ const InsightsCaseStudiesSlugRoute = InsightsCaseStudiesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-readiness-assessment': typeof AiReadinessAssessmentRoute
   '/alpna': typeof AlpnaRoute
   '/contact': typeof ContactRoute
   '/csr': typeof CsrRoute
@@ -199,6 +206,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-readiness-assessment': typeof AiReadinessAssessmentRoute
   '/alpna': typeof AlpnaRoute
   '/contact': typeof ContactRoute
   '/csr': typeof CsrRoute
@@ -227,6 +235,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-readiness-assessment': typeof AiReadinessAssessmentRoute
   '/alpna': typeof AlpnaRoute
   '/contact': typeof ContactRoute
   '/csr': typeof CsrRoute
@@ -256,6 +265,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/ai-readiness-assessment'
     | '/alpna'
     | '/contact'
     | '/csr'
@@ -283,6 +293,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/ai-readiness-assessment'
     | '/alpna'
     | '/contact'
     | '/csr'
@@ -310,6 +321,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/ai-readiness-assessment'
     | '/alpna'
     | '/contact'
     | '/csr'
@@ -338,6 +350,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AiReadinessAssessmentRoute: typeof AiReadinessAssessmentRoute
   AlpnaRoute: typeof AlpnaRoute
   ContactRoute: typeof ContactRoute
   CsrRoute: typeof CsrRoute
@@ -377,6 +390,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-readiness-assessment': {
+      id: '/ai-readiness-assessment'
+      path: '/ai-readiness-assessment'
+      fullPath: '/ai-readiness-assessment'
+      preLoaderRoute: typeof AiReadinessAssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/alpna': {
@@ -546,6 +566,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AiReadinessAssessmentRoute: AiReadinessAssessmentRoute,
   AlpnaRoute: AlpnaRoute,
   ContactRoute: ContactRoute,
   CsrRoute: CsrRoute,

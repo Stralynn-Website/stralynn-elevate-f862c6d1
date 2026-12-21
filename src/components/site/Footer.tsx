@@ -47,6 +47,7 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "About", to: "/about" },
       { label: "Corporate Social Responsibility", to: "/csr" },
+      { label: "AI Readiness Assessment", to: "/ai-readiness-assessment" },
       { label: "Careers", to: "/careers" },
       { label: "Insights", to: "/insights" },
       { label: "Contact", to: "/contact" },

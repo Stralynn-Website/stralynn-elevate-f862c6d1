@@ -26,6 +26,8 @@ import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
 import { EventsSection } from "../components/site/EventsSection";
 import { HomeBooksSection } from "../components/site/HomeBooksSection";
 import { HomeCsrSection } from "../components/site/HomeCsrSection";
+import { CompassMark } from "../components/assessment/CompassMark";
+import { ASSESSMENT_NAME, ASSESSMENT_ROUTE } from "../data/ai-readiness-assessment";
 import { ADVISORY_ROUTE } from "../data/board-advisory";
 import { usePageContent } from "../hooks/use-page-content";
 import alpnaPortrait from "../assets/leadership/alpna-doshi.jpeg";
@@ -415,6 +417,57 @@ function Home() {
 
       {/* FEATURED BOOKS */}
       <HomeBooksSection />
+
+      {/* AI READINESS COMPASS */}
+      <section className="py-20 md:py-24 bg-navy-deep text-cream relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 [background:radial-gradient(680px_380px_at_85%_50%,oklch(0.72_0.14_220/.18),transparent_65%)]"
+        />
+        <div className="relative container-x">
+          <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-10 lg:gap-14 items-center">
+            <Reveal>
+              <div>
+                <div className="eyebrow-light mb-3.5">Your Transformation Starts With Clarity</div>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-tight leading-[1.1]">
+                  AI ambition is only the beginning.{" "}
+                  <span className="font-editorial italic font-normal text-cyan-glow">
+                    How ready is your enterprise?
+                  </span>
+                </h2>
+                <p className="mt-5 text-base md:text-lg text-cream/80 max-w-2xl leading-relaxed">
+                  Evaluate your organization&apos;s readiness across six critical dimensions and
+                  discover practical priorities for your next phase of AI transformation.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link
+                    to={ASSESSMENT_ROUTE}
+                    className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-cream text-navy-deep px-7 py-3 text-sm font-semibold hover:bg-white transition-colors shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
+                  >
+                    <span>Discover Your AI Readiness</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                  <span className="text-xs text-cream/65">
+                    Complimentary · Six dimensions · No registration required
+                  </span>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <div className="hidden lg:flex flex-col items-center justify-center rounded-3xl border border-cream/15 bg-cream/[0.04] backdrop-blur-sm p-8 text-center">
+                <CompassMark className="h-36 w-36" theme="dark" />
+                <div className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-glow">
+                  {ASSESSMENT_NAME}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       {/* STATS */}
       <section className="py-24 md:py-32">

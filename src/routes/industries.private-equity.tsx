@@ -12,6 +12,7 @@ import {
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
 import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
+import { AIReadinessCallout } from "../components/site/AIReadinessCallout";
 import { usePageContent } from "../hooks/use-page-content";
 
 export const Route = createFileRoute("/industries/private-equity")({
@@ -360,8 +361,9 @@ function Page() {
 
       {/* ADVISORY CALLOUT */}
       <section className="pb-16">
-        <div className="container-x">
+        <div className="container-x space-y-5">
           <BoardAdvisoryCallout description="Aligning operating partners, portfolio boards, and executive teams on portfolio transformation and value creation." />
+          <AIReadinessCallout description="Evaluate portfolio readiness across strategy, data foundations, governance, and value realization to guide post-close AI priorities." />
         </div>
       </section>
 
