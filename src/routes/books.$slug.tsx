@@ -4,32 +4,44 @@ import { getBookBySlug, getFullBookTitle, type Book } from "../data/alpna-books"
 
 const SITE_ORIGIN = "https://stralynn.com";
 
-function toAbsoluteUrl(assetOrPath: string): string {
+function toAbsoluteUrl(assetOrPath: string, origin: string = SITE_ORIGIN): string {
   if (/^https?:\/\//i.test(assetOrPath)) {
     return assetOrPath;
   }
   const normalizedPath = assetOrPath.startsWith("/") ? assetOrPath : `/${assetOrPath}`;
-  return `${SITE_ORIGIN}${normalizedPath}`;
+  return `${origin}${normalizedPath}`;
 }
 
 function buildBookJsonLd(book: Book): string {
-  const canonicalUrl = `${SITE_ORIGIN}/books/${book.slug}`;
+  const origin = book.canonicalUrl ? new URL(book.canonicalUrl).origin : SITE_ORIGIN;
+  const canonicalUrl = book.canonicalUrl ?? `${SITE_ORIGIN}/books/${book.slug}`;
   const fullTitle = getFullBookTitle(book);
-  const workExamples: Record<string, unknown>[] = [
-    {
+  const sameAs = [
+    book.amazonUrl,
+    book.amazonPaperbackUrl,
+    book.amazonHardcoverUrl,
+    book.books2ReadUrl,
+    book.spotifyUrl,
+  ].filter((url): url is string => Boolean(url));
+
+  const workExamples: Record<string, unknown>[] = [];
+
+  if (book.paperbackIsbn13 || book.paperbackPages) {
+    const paperbackExample: Record<string, unknown> = {
       "@type": "Book",
       bookFormat: "https://schema.org/Paperback",
-      isbn: book.paperbackIsbn13,
-      numberOfPages: book.paperbackPages,
-      datePublished: book.publicationDate,
+      datePublished: book.publicationDateIso ?? book.publicationDate,
       inLanguage: book.language,
       publisher: {
         "@type": "Organization",
         name: book.publisher,
       },
+      ...(book.paperbackIsbn13 ? { isbn: book.paperbackIsbn13 } : {}),
+      ...(book.paperbackPages ? { numberOfPages: book.paperbackPages } : {}),
       ...(book.amazonPaperbackUrl ? { sameAs: book.amazonPaperbackUrl } : {}),
-    },
-  ];
+    };
+    workExamples.push(paperbackExample);
+  }
 
   if (book.ebookIsbn13 || book.ebookReleaseDate) {
     const ebookExample: Record<string, unknown> = {
@@ -44,39 +56,80 @@ function buildBookJsonLd(book: Book): string {
     if (book.ebookIsbn13) {
       ebookExample.isbn = book.ebookIsbn13;
     }
-    if (book.ebookReleaseDate) {
-      ebookExample.datePublished = book.ebookReleaseDate;
+    if (book.ebookReleaseDateIso || book.ebookReleaseDate) {
+      ebookExample.datePublished = book.ebookReleaseDateIso ?? book.ebookReleaseDate;
     }
     workExamples.push(ebookExample);
   }
 
-  return JSON.stringify({
-    "@context": "https://schema.org",
+  const bookNode: Record<string, unknown> = {
     "@type": "Book",
     name: fullTitle,
     url: canonicalUrl,
-    image: toAbsoluteUrl(book.coverImage),
+    image: toAbsoluteUrl(book.coverImage, origin),
     description: book.seoDescription,
     author: {
       "@type": "Person",
       name: book.author,
-      url: `${SITE_ORIGIN}/alpna`,
+      url: `${origin}/alpna`,
     },
     publisher: {
       "@type": "Organization",
       name: book.publisher,
     },
     inLanguage: book.language,
-    isbn: book.paperbackIsbn13,
-    bookFormat: "https://schema.org/Paperback",
-    numberOfPages: book.paperbackPages,
+    ...(book.paperbackIsbn13
+      ? { isbn: book.paperbackIsbn13 }
+      : book.ebookIsbn13
+        ? { isbn: book.ebookIsbn13 }
+        : {}),
+    bookFormat: book.paperbackIsbn13 ? "https://schema.org/Paperback" : "https://schema.org/EBook",
+    ...(book.paperbackPages ? { numberOfPages: book.paperbackPages } : {}),
+    ...(book.publicationDateIso ? { datePublished: book.publicationDateIso } : {}),
     ...(book.genres && book.genres.length > 0 ? { genre: book.genres } : {}),
-    isPartOf: {
-      "@type": "BookSeries",
-      name: book.series,
-      position: book.seriesNumber,
-    },
-    workExample: workExamples,
+    ...(book.series && book.seriesNumber !== undefined
+      ? {
+          isPartOf: {
+            "@type": "BookSeries",
+            name: book.series,
+            position: book.seriesNumber,
+          },
+        }
+      : {}),
+    ...(workExamples.length > 0 ? { workExample: workExamples } : {}),
+    ...(book.seriesSlug === "standalone" && sameAs.length > 0 ? { sameAs } : {}),
+  };
+
+  if (book.seriesSlug === "standalone") {
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        bookNode,
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Books",
+              item: `${origin}/alpna#books`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: book.title,
+              item: canonicalUrl,
+            },
+          ],
+        },
+      ],
+    });
+  }
+
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    ...bookNode,
   });
 }
 
@@ -96,8 +149,9 @@ export const Route = createFileRoute("/books/$slug")({
       };
     }
 
-    const canonicalUrl = `${SITE_ORIGIN}/books/${book.slug}`;
-    const ogImageUrl = toAbsoluteUrl(book.coverImage);
+    const canonicalUrl = book.canonicalUrl ?? `${SITE_ORIGIN}/books/${book.slug}`;
+    const origin = book.canonicalUrl ? new URL(book.canonicalUrl).origin : SITE_ORIGIN;
+    const ogImageUrl = toAbsoluteUrl(book.coverImage, origin);
 
     return {
       meta: [
@@ -108,6 +162,7 @@ export const Route = createFileRoute("/books/$slug")({
         { property: "og:type", content: "book" },
         { property: "og:url", content: canonicalUrl },
         { property: "og:image", content: ogImageUrl },
+        { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: book.seoTitle },
         { name: "twitter:description", content: book.seoDescription },
         { name: "twitter:image", content: ogImageUrl },

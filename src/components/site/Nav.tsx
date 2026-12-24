@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, ArrowUpRight, Compass } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
 import stralynnLogo from "../../assets/stralynn-logo.avif";
 
 type NavItem = {
@@ -242,36 +242,6 @@ export function Nav() {
                           </AnimatePresence>
                         </div>
                       ))}
-
-                      {item.label === "Services" && (
-                        <div className="mt-2 pt-2 border-t border-border">
-                          <div className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                            Diagnostic Resource · Complimentary
-                          </div>
-                          <Link
-                            to="/ai-readiness-assessment"
-                            onClick={() => {
-                              setOpenMenu(null);
-                              setOpenSubMenu(null);
-                            }}
-                            className="flex items-start gap-3 rounded-xl p-3 bg-azure/[0.05] hover:bg-azure/[0.1] border border-azure/20 transition-colors group"
-                          >
-                            <Compass
-                              className="h-4 w-4 text-azure shrink-0 mt-0.5"
-                              aria-hidden="true"
-                            />
-                            <div className="flex-1 min-w-0">
-                              <div className="text-sm font-semibold text-foreground">
-                                AI Readiness Assessment
-                              </div>
-                              <div className="text-xs text-muted-foreground mt-0.5">
-                                Stralynn AI Readiness Compass self-assessment
-                              </div>
-                            </div>
-                            <ArrowUpRight className="h-4 w-4 text-azure opacity-75 group-hover:opacity-100 transition-opacity" />
-                          </Link>
-                        </div>
-                      )}
                     </div>
                   </motion.div>
                 )}
@@ -439,21 +409,6 @@ export function Nav() {
                           {c.label}
                         </Link>
                       ),
-                    )}
-                    {item.label === "Services" && (
-                      <div className="mt-2 pt-2 border-t border-border/70">
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-azure mb-1">
-                          Diagnostic Resource · Complimentary
-                        </div>
-                        <Link
-                          to="/ai-readiness-assessment"
-                          onClick={() => setOpen(false)}
-                          className="flex items-center gap-2 py-2 text-foreground font-medium"
-                        >
-                          <Compass className="h-4 w-4 text-azure shrink-0" aria-hidden="true" />
-                          <span>AI Readiness Assessment</span>
-                        </Link>
-                      </div>
                     )}
                   </div>
                 ) : (

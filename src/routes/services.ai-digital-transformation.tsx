@@ -3,7 +3,6 @@ import { ArrowUpRight, ClipboardCheck, Search, Bot, Plug, TrendingUp, CheckCircl
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
 import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
-import { AIReadinessCallout } from "../components/site/AIReadinessCallout";
 
 export const Route = createFileRoute("/services/ai-digital-transformation")({
   head: () => ({
@@ -126,15 +125,6 @@ function Page() {
               </StaggerItem>
             ))}
           </Stagger>
-
-          <div className="mt-10">
-            <AIReadinessCallout
-              eyebrow="Start With Clarity · Complimentary Diagnostic"
-              heading="Explore the Stralynn AI Readiness Compass"
-              description="Before committing to full-scale agent deployment or platform integration, evaluate your organization's readiness across strategy, data, technology, execution, governance, and people."
-              ctaLabel="Discover Your AI Readiness"
-            />
-          </div>
         </div>
       </section>
 

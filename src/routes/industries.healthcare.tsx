@@ -13,7 +13,6 @@ import {
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
 import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
-import { AIReadinessCallout } from "../components/site/AIReadinessCallout";
 import { usePageContent } from "../hooks/use-page-content";
 
 export const Route = createFileRoute("/industries/healthcare")({
@@ -363,9 +362,8 @@ function Healthcare() {
 
       {/* ADVISORY CALLOUT */}
       <section className="pb-16">
-        <div className="container-x space-y-5">
+        <div className="container-x">
           <BoardAdvisoryCallout description="Supporting healthcare boards and executive leadership on technology governance and modernization." />
-          <AIReadinessCallout description="Assess your healthcare organization's readiness across data reliability, governance, technology resilience, and workflow execution before expanding AI." />
         </div>
       </section>
 

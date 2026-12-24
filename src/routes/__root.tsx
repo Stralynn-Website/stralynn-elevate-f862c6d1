@@ -16,7 +16,6 @@ import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { GoogleAnalytics } from "../components/analytics/GoogleAnalytics";
 import { CookieConsent } from "../components/analytics/CookieConsent";
-import { AIReadinessInvitation } from "../components/site/AIReadinessInvitation";
 
 function NotFoundComponent() {
   return (
@@ -140,7 +139,6 @@ function RootComponent() {
       </main>
       <Footer />
       <CookieConsent />
-      <AIReadinessInvitation />
     </QueryClientProvider>
   );
 }

@@ -53,8 +53,6 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 function Contact() {
   const { topic } = Route.useSearch();
   const isAdvisoryInquiry = topic === "board-leadership-advisory";
-  const isAssessmentInquiry = topic === "ai-readiness-assessment";
-  const hasTopicInquiry = isAdvisoryInquiry || isAssessmentInquiry;
   const [sent, setSent] = useState(false);
   const [attempted, setAttempted] = useState(false);
   const [privacyOk, setPrivacyOk] = useState(false);
@@ -73,13 +71,9 @@ function Contact() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const rawMessage = String(formData.get("message") || "");
-    const messagePrefix = isAdvisoryInquiry
-      ? "[Board & Leadership Advisory] "
-      : isAssessmentInquiry
-        ? "[AI Readiness Assessment] "
-        : "";
+    const messagePrefix = "[Board & Leadership Advisory] ";
     const message =
-      messagePrefix && !rawMessage.startsWith(messagePrefix)
+      isAdvisoryInquiry && !rawMessage.startsWith(messagePrefix)
         ? `${messagePrefix}${rawMessage}`.slice(0, 1500)
         : rawMessage;
     const payload = {
@@ -173,15 +167,6 @@ function Contact() {
                     </div>
                   )}
 
-                  {isAssessmentInquiry && (
-                    <div className="rounded-xl border border-azure/25 bg-azure/5 px-4 py-3 text-sm text-foreground">
-                      <span className="font-semibold text-azure">Inquiry Focus:</span>{" "}
-                      Stralynn AI Readiness Assessment. Feel free to share any priorities or
-                      context you would like to discuss. Your assessment responses are never
-                      automatically attached.
-                    </div>
-                  )}
-
                   <div className="space-y-2">
                     <label htmlFor="reason" className="block text-sm text-foreground">
                       Reason for contacting Stralynn
@@ -189,7 +174,7 @@ function Contact() {
                     <select
                       id="reason"
                       name="reason"
-                      defaultValue={hasTopicInquiry ? "New business opportunity" : ""}
+                      defaultValue={isAdvisoryInquiry ? "New business opportunity" : ""}
                       className="w-full bg-transparent border border-border focus:border-azure outline-none rounded-md px-4 py-3 text-foreground transition-colors"
                     >
                       <option value="" disabled>Reason for contacting Stralynn</option>

@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
 import { CaseStudyCategoryCarousel } from "../components/site/CaseStudyCarousel";
 import { IndustryTrendsSection } from "../components/site/IndustryTrendsSection";
-import { AIReadinessCallout } from "../components/site/AIReadinessCallout";
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal } from "../components/site/Reveal";
 import { CASE_STUDIES, CASE_STUDY_CATEGORIES } from "../data/case-studies";
@@ -85,17 +84,6 @@ function InsightsPage() {
 
       {/* INDUSTRY TRENDS */}
       <IndustryTrendsSection articles={industryTrendsArticles} />
-
-      {/* AI READINESS ASSESSMENT INVITATION */}
-      <section className="py-14 md:py-16 bg-background border-t border-border">
-        <div className="container-x">
-          <AIReadinessCallout
-            eyebrow="Executive Self-Assessment"
-            heading="Turn Insight Into Readiness Clarity"
-            description="Explore where your enterprise stands across AI strategy, data, technology, execution, governance, and workforce adaptability with the Stralynn AI Readiness Compass."
-          />
-        </div>
-      </section>
     </>
   );
 }

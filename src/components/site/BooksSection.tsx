@@ -5,6 +5,10 @@ import { getAuthorProfileBooks, getFullBookTitle } from "../../data/alpna-books"
 
 export function BooksSection() {
   const publications = getAuthorProfileBooks();
+  const portraitBooks = publications.filter((book) => book.artworkPresentation !== "promotional");
+  const promotionalBooks = publications.filter(
+    (book) => book.artworkPresentation === "promotional",
+  );
 
   return (
     <div>
@@ -25,13 +29,15 @@ export function BooksSection() {
 
       {/* Unified Four-Book Responsive Grid: 1 col mobile, 2 cols tablet, 4 cols large desktop */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
-        {publications.map((book) => {
+        {portraitBooks.map((book) => {
           const fullTitle = getFullBookTitle(book);
           const coverAltText = book.coverAlt ?? `${fullTitle} official book cover`;
           const seriesBadge =
             book.seriesSlug === "saving-animal"
               ? `${book.series} · Novel`
-              : `${book.series} · Book ${book.seriesNumber}`;
+              : book.series
+                ? `${book.series} · Book ${book.seriesNumber}`
+                : book.publicationCategory;
 
           return (
             <div
@@ -115,6 +121,106 @@ export function BooksSection() {
           );
         })}
       </div>
+
+      {/* Featured Landscape Publication Card (preserves full 16:9 promotional artwork without cropping) */}
+      {promotionalBooks.length > 0 && (
+        <div className="mt-6 space-y-6">
+          {promotionalBooks.map((book) => {
+            const fullTitle = getFullBookTitle(book);
+            const coverAltText = book.coverAlt ?? `${fullTitle} promotional artwork`;
+            const categoryBadge =
+              book.genres && book.genres.length > 0
+                ? `${book.publicationCategory} · ${book.genres[0]}`
+                : book.publicationCategory;
+
+            return (
+              <div
+                key={book.id}
+                className="group flex flex-col lg:flex-row gap-6 lg:gap-10 p-6 sm:p-7 rounded-3xl bg-card border border-border/80 shadow-soft hover-lift transition-all duration-300 items-center"
+              >
+                <div className="w-full lg:w-[46%] shrink-0">
+                  <Link
+                    to="/books/$slug"
+                    params={{ slug: book.slug }}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="block w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-elegant border border-border/80 bg-secondary"
+                  >
+                    <img
+                      src={book.coverImage}
+                      alt={coverAltText}
+                      width={book.coverWidth}
+                      height={book.coverHeight}
+                      className="block h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      loading="lazy"
+                    />
+                  </Link>
+                  {book.artworkLabel && (
+                    <p className="mt-2 font-sans text-[11px] font-medium text-muted-foreground text-center lg:text-left">
+                      {book.artworkLabel}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex-1 min-w-0 flex flex-col text-center lg:text-left w-full">
+                  <div className="font-sans text-[11px] font-semibold uppercase tracking-wider text-azure mb-1.5">
+                    {categoryBadge}
+                  </div>
+
+                  <h3 className="font-display text-2xl sm:text-[26px] font-semibold tracking-tight text-foreground leading-snug">
+                    <Link
+                      to="/books/$slug"
+                      params={{ slug: book.slug }}
+                      className="hover:text-azure transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {book.title}
+                    </Link>
+                  </h3>
+
+                  {book.officialSubtitle && (
+                    <p className="mt-1 font-sans text-sm font-medium text-foreground/80 leading-snug">
+                      {book.officialSubtitle}
+                    </p>
+                  )}
+
+                  <p className="font-sans text-xs sm:text-sm text-muted-foreground mt-1.5">
+                    by {book.author}
+                  </p>
+
+                  <p className="font-sans mt-3.5 text-sm sm:text-base text-muted-foreground font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    {book.shortDescription}
+                  </p>
+
+                  <div className="pt-6 mt-auto flex flex-col sm:flex-row lg:flex-row items-center lg:items-center justify-center lg:justify-start gap-5 sm:gap-7">
+                    <Link
+                      to="/books/$slug"
+                      params={{ slug: book.slug }}
+                      className="group/btn font-sans inline-flex shrink-0 items-center gap-2 rounded-full gradient-hero text-cream px-6 py-2.5 text-xs sm:text-sm font-semibold hover:opacity-95 transition-opacity shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      aria-label={`View ${fullTitle}`}
+                    >
+                      <span>View Book</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                    </Link>
+
+                    <div className="sm:pl-6 sm:border-l sm:border-border/70">
+                      <BookPlatformLinks
+                        bookTitle={fullTitle}
+                        amazonUrl={book.amazonUrl}
+                        amazonPaperbackUrl={book.amazonPaperbackUrl}
+                        amazonHardcoverUrl={book.amazonHardcoverUrl}
+                        books2ReadUrl={book.books2ReadUrl}
+                        spotifyUrl={book.spotifyUrl}
+                        align="center"
+                        compact
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

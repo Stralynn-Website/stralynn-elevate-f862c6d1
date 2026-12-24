@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Check, ChevronRight, Mic } from "lucide-react";
 import alpnaPortrait from "../assets/leadership/alpna-doshi.jpeg";
 import { BookPlatformLinks } from "../components/site/BookPlatformLinks";
-import { AIReadinessCallout } from "../components/site/AIReadinessCallout";
 import { Reveal } from "../components/site/Reveal";
 import {
   Accordion,
@@ -699,18 +698,6 @@ function BoardLeadershipAdvisoryPage() {
               ))}
             </Accordion>
           </Reveal>
-        </div>
-      </section>
-
-      {/* 10B. AI READINESS ASSESSMENT INVITATION */}
-      <section className="py-12 md:py-16 bg-secondary/30 border-b border-border">
-        <div className="container-x">
-          <AIReadinessCallout
-            eyebrow="Boardroom & Executive Diagnostic"
-            heading="Assess Your Enterprise AI Readiness"
-            description="Support board-level AI oversight and executive alignment by evaluating where your organization stands across strategy, data, technology, execution, governance, and people."
-            ctaLabel="Discover Your AI Readiness"
-          />
         </div>
       </section>
 

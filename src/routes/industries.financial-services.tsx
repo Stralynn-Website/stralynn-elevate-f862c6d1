@@ -12,7 +12,6 @@ import {
 import { PageHeader } from "../components/site/PageHeader";
 import { Reveal, Stagger, StaggerItem } from "../components/site/Reveal";
 import { BoardAdvisoryCallout } from "../components/site/BoardAdvisoryCallout";
-import { AIReadinessCallout } from "../components/site/AIReadinessCallout";
 import { usePageContent } from "../hooks/use-page-content";
 
 export const Route = createFileRoute("/industries/financial-services")({
@@ -367,9 +366,8 @@ function Page() {
 
       {/* ADVISORY CALLOUT */}
       <section className="pb-16">
-        <div className="container-x space-y-5">
+        <div className="container-x">
           <BoardAdvisoryCallout description="Helping financial services boards and senior executives align enterprise risk and technology strategy." />
-          <AIReadinessCallout description="Evaluate internal readiness across AI governance, risk accountability, data lineage, and execution maturity across financial operations." />
         </div>
       </section>
 

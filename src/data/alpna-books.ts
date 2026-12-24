@@ -2,8 +2,10 @@ import superintelligenceCodeCover from "../assets/books/the-superintelligence-co
 import superintelligenceReckoningCover from "../assets/books/the-superintelligence-reckoning.jpg";
 import superintelligenceSentinelCover from "../assets/books/the-superintelligence-sentinel.jpg";
 import kindnessRebellionCover from "../assets/books/the-kindness-rebellion.jpg";
+import slushatelArtwork from "../assets/books/slushatel.webp";
 
-export type BookSeriesSlug = "superintelligence" | "saving-animal";
+export type BookSeriesSlug = "superintelligence" | "saving-animal" | "standalone";
+export type BookArtworkPresentation = "cover" | "promotional";
 
 export interface BookTheme {
   title: string;
@@ -16,17 +18,22 @@ export interface Book {
   title: string;
   officialSubtitle?: string;
   author: string;
-  series: string;
+  series?: string;
   seriesSlug: BookSeriesSlug;
-  seriesNumber: number;
-  seriesLabel: string;
-  seriesFocus: string;
-  publicationCategory: "Nonfiction" | "Fiction";
+  seriesNumber?: number;
+  seriesLabel?: string;
+  seriesFocus?: string;
+  publicationCategory: "Nonfiction" | "Fiction" | "Novel";
   notableDistinction?: string;
   genres?: string[];
-  editorialTagline: string;
+  editorialTagline?: string;
   coverImage: string;
   coverAlt?: string;
+  coverWidth?: number;
+  coverHeight?: number;
+  artworkPresentation?: BookArtworkPresentation;
+  artworkLabel?: string;
+  artworkCaption?: string;
   shortDescription: string;
   description: string;
   aboutParagraphs: string[];
@@ -34,15 +41,19 @@ export interface Book {
   intendedAudience: string;
   publicationDateLabel: string;
   publicationDate: string;
+  publicationDateIso?: string;
   ebookReleaseDate?: string;
+  ebookReleaseDateIso?: string;
+  ebookFormat?: string;
   publisher: string;
   language: string;
-  paperbackPages: number;
-  paperbackIsbn13: string;
+  paperbackPages?: number;
+  paperbackIsbn13?: string;
   ebookIsbn13?: string;
   subject: string;
   seoTitle: string;
   seoDescription: string;
+  canonicalUrl?: string;
   link?: string;
   amazonUrl?: string;
   amazonPaperbackUrl?: string;
@@ -401,6 +412,82 @@ It is Alpna Jain Doshi's first novel and the opening book in the Saving Animal s
       "https://www.michaelsbund.de/product/9798235755864-the-kindness-rebellion.html",
     ],
   },
+  {
+    id: "slushatel",
+    slug: "slushatel",
+    title: "SLUSHATEL",
+    author: "Alpna Jain Doshi",
+    seriesSlug: "standalone",
+    publicationCategory: "Novel",
+    genres: ["Espionage thriller", "Thriller"],
+    editorialTagline: "A Classic Espionage Thriller of Hidden Signals and Global Stakes",
+    coverImage: slushatelArtwork,
+    coverAlt:
+      "Promotional artwork featuring SLUSHATEL alongside Alpna Jain Doshi's other published books, including The Kindness Rebellion and The Superintelligence trilogy.",
+    coverWidth: 1536,
+    coverHeight: 864,
+    artworkPresentation: "promotional",
+    artworkLabel: "Featured Publication Artwork",
+    artworkCaption:
+      "Promotional artwork featuring SLUSHATEL alongside Alpna Jain Doshi's published works, including The Kindness Rebellion and The Superintelligence trilogy.",
+    shortDescription:
+      "An espionage thriller centered on a listening-post conspiracy spanning the deep ocean, the desert, and space, where hidden signals draw competing powers into a high-stakes race for the truth.",
+    description: `In the tradition of classic espionage thrillers, SLUSHATEL centers on a sprawling listening-post conspiracy reaching across the deep ocean, the desert, and space.
+
+As hidden signals, secret installations, and competing global powers converge, the search for the truth becomes a high-stakes race against unseen forces determined to keep it buried.`,
+    aboutParagraphs: [
+      "Written in the tradition of classic espionage thrillers, SLUSHATEL unfolds around a vast listening-post conspiracy that stretches from the deep ocean to the desert and out into space.",
+      "Hidden signals and secret installations draw competing global powers onto a collision course, turning the pursuit of what lies beneath the noise into a high-stakes race against forces intent on keeping the truth buried.",
+      "Marking a distinct turn into espionage fiction alongside Alpna Jain Doshi's broader body of work, the novel brings global intrigue and technological atmosphere to a taut, mystery-driven premise.",
+    ],
+    keyThemes: [
+      {
+        title: "Espionage & Secret Installations",
+        description:
+          "Inspired by classic espionage storytelling built around covert listening posts and closely guarded operations.",
+      },
+      {
+        title: "Hidden Signals",
+        description:
+          "Explores the tension of tracing elusive transmissions and deciphering what concealed networks reveal.",
+      },
+      {
+        title: "Global Arenas",
+        description:
+          "A conspiracy that reaches across three remote frontiers: the deep ocean, the desert, and space.",
+      },
+      {
+        title: "Competing Powers & Truth",
+        description:
+          "Follows the high-stakes race to uncover the truth when powerful interests are determined to keep it buried.",
+      },
+    ],
+    intendedAudience:
+      "Readers of classic espionage thrillers, geopolitical suspense, and conspiracy fiction centered on intelligence networks and global intrigue.",
+    publicationDateLabel: "eBook Release Date",
+    publicationDate: "December 20, 2026",
+    publicationDateIso: "2026-12-20",
+    ebookReleaseDate: "December 20, 2026",
+    ebookReleaseDateIso: "2026-12-20",
+    ebookFormat: "eBook (EPUB3, DRM-free)",
+    publisher: "Alpna J Doshi",
+    language: "English",
+    ebookIsbn13: "9798237828924",
+    subject: "Espionage thriller, suspense, and conspiracy fiction",
+    seoTitle: "SLUSHATEL by Alpna Jain Doshi | Stralynn",
+    seoDescription:
+      "Explore SLUSHATEL, an espionage thriller novel by Alpna Jain Doshi centered on a listening-post conspiracy spanning the deep ocean, the desert, and space.",
+    link: "https://www.amazon.com/dp/9798155271451",
+    amazonUrl: "https://www.amazon.com/dp/9798155271451",
+    books2ReadUrl: "https://books2read.com/u/QZ2vpd",
+    researchSources: [
+      "https://books2read.com/u/QZ2vpd",
+      "https://www.casadellibro.com/",
+      "https://www.lafeltrinelli.it/",
+      "https://www.fnac.com/",
+      "https://www.ibs.it/",
+    ],
+  },
 ];
 
 export function getBookBySlug(slug: string): Book | undefined {
@@ -419,21 +506,25 @@ export function getSavingAnimalBooks(): Book[] {
   return getBooksBySeries("saving-animal");
 }
 
+export function getStandaloneBooks(): Book[] {
+  return getBooksBySeries("standalone");
+}
+
 /**
  * Explicit series-ordered collection for Alpna Doshi's complete portfolio:
- * the Superintelligence nonfiction trilogy followed by Saving Animal fiction.
+ * the Superintelligence nonfiction trilogy, Saving Animal fiction, and standalone novels.
  */
 export function getAuthorProfileBooks(): Book[] {
-  return [...getSuperintelligenceBooks(), ...getSavingAnimalBooks()];
+  return [...getSuperintelligenceBooks(), ...getSavingAnimalBooks(), ...getStandaloneBooks()];
 }
 
 /**
  * Returns only books belonging to the same series as `currentSlug`.
- * Prevents cross-series recommendations inside series-specific sections.
+ * Standalone novels return an empty array so they are never grouped into a series.
  */
 export function getRelatedBooks(currentSlug: string): Book[] {
   const current = getBookBySlug(currentSlug);
-  if (!current) {
+  if (!current || current.seriesSlug === "standalone") {
     return [];
   }
   return ALPNA_BOOKS.filter(

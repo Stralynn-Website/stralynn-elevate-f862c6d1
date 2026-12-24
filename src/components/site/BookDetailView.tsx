@@ -12,6 +12,7 @@ import {
 import {
   getFullBookTitle,
   getRelatedBooks,
+  getSavingAnimalBooks,
   getSuperintelligenceBooks,
   type Book,
 } from "../../data/alpna-books";
@@ -28,28 +29,40 @@ interface PublicationDetailItem {
 }
 
 function buildPublicationDetails(book: Book): PublicationDetailItem[] {
-  const seriesDisplay =
-    book.seriesSlug === "saving-animal"
-      ? `${book.series} — Book ${book.seriesNumber} (${book.publicationCategory})`
-      : `${book.series} — Book ${book.seriesNumber} (${book.seriesLabel})`;
+  const items: PublicationDetailItem[] = [{ label: "Author", value: book.author }];
 
-  const items: PublicationDetailItem[] = [
-    { label: "Author", value: book.author },
-    { label: "Series", value: seriesDisplay },
-    { label: "Category", value: book.publicationCategory },
-    { label: book.publicationDateLabel, value: book.publicationDate },
-  ];
+  if (book.series && book.seriesNumber !== undefined) {
+    const seriesDisplay =
+      book.seriesSlug === "saving-animal"
+        ? `${book.series} — Book ${book.seriesNumber} (${book.publicationCategory})`
+        : `${book.series} — Book ${book.seriesNumber} (${book.seriesLabel})`;
+    items.push({ label: "Series", value: seriesDisplay });
+  }
 
-  if (book.ebookReleaseDate) {
+  items.push({ label: "Category", value: book.publicationCategory });
+
+  if (book.ebookFormat) {
+    items.push({ label: "Format", value: book.ebookFormat });
+  }
+
+  items.push({ label: book.publicationDateLabel, value: book.publicationDate });
+
+  if (book.ebookReleaseDate && book.publicationDateLabel !== "eBook Release Date") {
     items.push({ label: "eBook Release Date", value: book.ebookReleaseDate });
   }
 
   items.push(
     { label: "Publisher", value: book.publisher },
     { label: "Language", value: book.language },
-    { label: "Paperback Length", value: `${book.paperbackPages} pages` },
-    { label: "Paperback ISBN-13", value: book.paperbackIsbn13, mono: true },
   );
+
+  if (book.paperbackPages !== undefined) {
+    items.push({ label: "Paperback Length", value: `${book.paperbackPages} pages` });
+  }
+
+  if (book.paperbackIsbn13) {
+    items.push({ label: "Paperback ISBN-13", value: book.paperbackIsbn13, mono: true });
+  }
 
   if (book.ebookIsbn13) {
     items.push({ label: "eBook ISBN-13", value: book.ebookIsbn13, mono: true });
@@ -68,11 +81,17 @@ export function BookDetailView({ book }: BookDetailViewProps) {
   const fullTitle = getFullBookTitle(book);
   const relatedBooks = getRelatedBooks(book.slug);
   const superintelligenceBooks = getSuperintelligenceBooks();
+  const savingAnimalBooks = getSavingAnimalBooks();
   const isSavingAnimal = book.seriesSlug === "saving-animal";
+  const isStandalone = book.seriesSlug === "standalone";
+  const hasPromotionalArtwork = book.artworkPresentation === "promotional";
   const publicationDetails = buildPublicationDetails(book);
   const coverAltText = book.coverAlt ?? `${fullTitle} official book cover`;
   const seriesBadgeCount = isSavingAnimal ? "Book 1" : `Book ${book.seriesNumber} of 3`;
   const seriesBadgeSuffix = isSavingAnimal ? book.publicationCategory : book.seriesLabel;
+  const moreFromAuthorBooks = isStandalone
+    ? [...superintelligenceBooks, ...savingAnimalBooks]
+    : superintelligenceBooks;
 
   return (
     <>
@@ -116,28 +135,58 @@ export function BookDetailView({ book }: BookDetailViewProps) {
             </BreadcrumbList>
           </Breadcrumb>
 
-          {/* Two-Column Editorial Hero */}
-          <div className="grid lg:grid-cols-[minmax(0,320px)_1fr] xl:grid-cols-[minmax(0,350px)_1fr] gap-10 lg:gap-14 xl:gap-16 items-center">
-            {/* Left: Authentic Book Cover */}
-            <div className="w-full max-w-[260px] sm:max-w-[300px] lg:max-w-none mx-auto lg:mx-0">
-              <div className="rounded-2xl overflow-hidden border border-cream/20 shadow-elegant bg-navy-deep/40">
-                <img src={book.coverImage} alt={coverAltText} className="block w-full h-auto" />
+          {/* Two-Column Editorial Hero (or Single-Column Typographic Hero for Promotional-Only Titles) */}
+          <div
+            className={
+              hasPromotionalArtwork
+                ? "max-w-3xl"
+                : "grid lg:grid-cols-[minmax(0,320px)_1fr] xl:grid-cols-[minmax(0,350px)_1fr] gap-10 lg:gap-14 xl:gap-16 items-center"
+            }
+          >
+            {/* Left: Authentic Book Cover (omitted when only seasonal multi-book artwork exists) */}
+            {!hasPromotionalArtwork && (
+              <div className="w-full max-w-[260px] sm:max-w-[300px] lg:max-w-none mx-auto lg:mx-0">
+                <div className="rounded-2xl overflow-hidden border border-cream/20 shadow-elegant bg-navy-deep/40">
+                  <img src={book.coverImage} alt={coverAltText} className="block w-full h-auto" />
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Right: Title, Subtitle, Author, Tagline, Summary, Actions & Key Metadata */}
             <div className="min-w-0">
               <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-cream/20 bg-cream/8 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-cyan-glow mb-5">
-                <span>
-                  {book.series} {isSavingAnimal ? "Series" : "Trilogy"} · {seriesBadgeCount}
-                </span>
-                <span aria-hidden="true" className="text-cream/35">
-                  |
-                </span>
-                <span className="text-cream">{seriesBadgeSuffix}</span>
+                {book.series && book.seriesNumber !== undefined ? (
+                  <>
+                    <span>
+                      {book.series} {isSavingAnimal ? "Series" : "Trilogy"} · {seriesBadgeCount}
+                    </span>
+                    <span aria-hidden="true" className="text-cream/35">
+                      |
+                    </span>
+                    <span className="text-cream">{seriesBadgeSuffix}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{book.publicationCategory}</span>
+                    {book.genres && book.genres.length > 0 && (
+                      <>
+                        <span aria-hidden="true" className="text-cream/35">
+                          |
+                        </span>
+                        <span className="text-cream">{book.genres[0]}</span>
+                      </>
+                    )}
+                  </>
+                )}
               </div>
 
-              <h1 className="font-display text-[32px] sm:text-[40px] lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.025em] text-cream">
+              <h1
+                className={
+                  isStandalone
+                    ? "font-editorial text-[42px] sm:text-[54px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.01em] text-cream"
+                    : "font-display text-[32px] sm:text-[40px] lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.025em] text-cream"
+                }
+              >
                 {book.title}
               </h1>
 
@@ -155,9 +204,11 @@ export function BookDetailView({ book }: BookDetailViewProps) {
               </p>
 
               {/* Editorial Tagline — kept distinct from official subtitle */}
-              <p className="mt-4 pl-3.5 border-l-2 border-cyan-glow/75 font-sans text-sm sm:text-base font-medium text-cyan-glow leading-snug">
-                {book.editorialTagline}
-              </p>
+              {book.editorialTagline && (
+                <p className="mt-4 pl-3.5 border-l-2 border-cyan-glow/75 font-sans text-sm sm:text-base font-medium text-cyan-glow leading-snug">
+                  {book.editorialTagline}
+                </p>
+              )}
 
               <p className="mt-5 font-sans text-base sm:text-lg text-cream/85 leading-[1.65] max-w-2xl">
                 {book.shortDescription}
@@ -183,22 +234,35 @@ export function BookDetailView({ book }: BookDetailViewProps) {
                   <strong className="font-medium text-cream">{book.publicationDateLabel}:</strong>{" "}
                   {book.publicationDate}
                 </span>
-                {book.ebookReleaseDate && (
+                {book.ebookReleaseDate && book.publicationDateLabel !== "eBook Release Date" && (
                   <span>
                     <strong className="font-medium text-cream">eBook Release:</strong>{" "}
                     {book.ebookReleaseDate}
                   </span>
                 )}
-                <span>
-                  <strong className="font-medium text-cream">Paperback:</strong>{" "}
-                  {book.paperbackPages} pages
-                </span>
+                {book.ebookFormat && (
+                  <span>
+                    <strong className="font-medium text-cream">Format:</strong> {book.ebookFormat}
+                  </span>
+                )}
+                {book.paperbackPages !== undefined && (
+                  <span>
+                    <strong className="font-medium text-cream">Paperback:</strong>{" "}
+                    {book.paperbackPages} pages
+                  </span>
+                )}
                 <span>
                   <strong className="font-medium text-cream">Publisher:</strong> {book.publisher}
                 </span>
                 <span>
                   <strong className="font-medium text-cream">Language:</strong> {book.language}
                 </span>
+                {isStandalone && book.ebookIsbn13 && (
+                  <span>
+                    <strong className="font-medium text-cream">eBook ISBN-13:</strong>{" "}
+                    <span className="tabular-nums">{book.ebookIsbn13}</span>
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -212,7 +276,7 @@ export function BookDetailView({ book }: BookDetailViewProps) {
           <div className="max-w-3xl">
             <div className="eyebrow text-azure mb-3">Overview</div>
             <h2 className="font-display text-2xl sm:text-[28px] font-semibold tracking-[-0.02em] text-foreground leading-[1.2]">
-              About the Book
+              {isStandalone ? "About the Novel" : "About the Book"}
             </h2>
             <div className="mt-6 space-y-5 font-sans text-base sm:text-[17px] text-muted-foreground leading-[1.68]">
               {book.aboutParagraphs.map((paragraph, idx) => (
@@ -310,6 +374,38 @@ export function BookDetailView({ book }: BookDetailViewProps) {
           </dl>
         </div>
       </section>
+
+      {/* F2. SECONDARY PROMOTIONAL ARTWORK (when standalone cover is not yet available) */}
+      {hasPromotionalArtwork && (
+        <section className="py-16 md:py-20 border-b border-border bg-background">
+          <div className="container-x max-w-4xl">
+            <div className="mb-6">
+              <div className="eyebrow text-azure mb-2">Promotional Artwork</div>
+              <h2 className="font-display text-2xl sm:text-[28px] font-semibold tracking-[-0.02em] text-foreground leading-[1.2]">
+                {book.artworkLabel ?? "Featured Publication Artwork"}
+              </h2>
+            </div>
+
+            <figure className="rounded-2xl border border-border bg-secondary/40 p-3 sm:p-4 shadow-soft">
+              <div className="w-full aspect-[16/9] overflow-hidden rounded-xl bg-navy-deep/5">
+                <img
+                  src={book.coverImage}
+                  alt={coverAltText}
+                  width={book.coverWidth}
+                  height={book.coverHeight}
+                  className="block h-full w-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+              {book.artworkCaption && (
+                <figcaption className="mt-3 px-1 font-sans text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {book.artworkCaption}
+                </figcaption>
+              )}
+            </figure>
+          </div>
+        </section>
+      )}
 
       {/* G. ABOUT THE AUTHOR */}
       <section className="py-16 md:py-20 bg-secondary/35 border-b border-border">
@@ -507,14 +603,17 @@ export function BookDetailView({ book }: BookDetailViewProps) {
             <div className="flex flex-wrap items-end justify-between gap-6 mb-10 md:mb-12">
               <div>
                 <div className="eyebrow text-azure mb-2.5">
-                  Separate Nonfiction Trilogy · AI &amp; Executive Governance
+                  {isStandalone
+                    ? "Nonfiction Trilogy & Fiction · Explore the Catalog"
+                    : "Separate Nonfiction Trilogy · AI & Executive Governance"}
                 </div>
                 <h2 className="font-display text-2xl sm:text-[28px] font-semibold tracking-[-0.02em] text-foreground leading-[1.2]">
-                  More from the Author
+                  {isStandalone ? "Explore More Publications" : "More from the Author"}
                 </h2>
                 <p className="mt-2 font-sans text-sm sm:text-base text-muted-foreground max-w-2xl">
-                  In addition to her fiction debut, Alpna Jain Doshi is the author of The
-                  Superintelligence nonfiction trilogy on enterprise AI, work, and cybersecurity.
+                  {isStandalone
+                    ? "Explore Alpna Jain Doshi's other published works, including The Superintelligence nonfiction trilogy and The Kindness Rebellion."
+                    : "In addition to her fiction debut, Alpna Jain Doshi is the author of The Superintelligence nonfiction trilogy on enterprise AI, work, and cybersecurity."}
                 </p>
               </div>
               <Link
@@ -527,9 +626,21 @@ export function BookDetailView({ book }: BookDetailViewProps) {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-              {superintelligenceBooks.map((otherBook) => {
+            <div
+              className={
+                isStandalone
+                  ? "grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
+                  : "grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+              }
+            >
+              {moreFromAuthorBooks.map((otherBook) => {
                 const otherDisplayTitle = getFullBookTitle(otherBook);
+                const otherBadge =
+                  otherBook.seriesSlug === "saving-animal"
+                    ? `${otherBook.series} · Novel`
+                    : otherBook.series
+                      ? `${otherBook.series} · Book ${otherBook.seriesNumber}`
+                      : otherBook.publicationCategory;
 
                 return (
                   <div
@@ -546,14 +657,14 @@ export function BookDetailView({ book }: BookDetailViewProps) {
                       >
                         <img
                           src={otherBook.coverImage}
-                          alt={`${otherDisplayTitle} cover`}
+                          alt={otherBook.coverAlt ?? `${otherDisplayTitle} cover`}
                           className="block w-full h-auto transition-transform duration-300 group-hover:scale-[1.03]"
                           loading="lazy"
                         />
                       </Link>
                       <div className="min-w-0">
                         <div className="font-sans text-[11px] font-semibold uppercase tracking-wider text-azure mb-1">
-                          The Superintelligence · Book {otherBook.seriesNumber}
+                          {otherBadge}
                         </div>
                         <h3 className="font-display text-base font-semibold tracking-tight text-foreground leading-snug">
                           <Link
