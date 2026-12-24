@@ -375,7 +375,7 @@ export function BookDetailView({ book }: BookDetailViewProps) {
         </div>
       </section>
 
-      {/* F2. SECONDARY PROMOTIONAL ARTWORK (when standalone cover is not yet available) */}
+      {/* F2. SECONDARY FEATURED PUBLICATION ARTWORK */}
       {hasPromotionalArtwork && (
         <section className="py-16 md:py-20 border-b border-border bg-background">
           <div className="container-x max-w-4xl">
